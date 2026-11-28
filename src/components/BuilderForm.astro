@@ -626,7 +626,7 @@ const types = [
         total_estimado: String(Math.round(c.total)),
         deposito: String(Math.round(c.total * cfg.rules.depositRate)),
         notas: $('notes').value.trim(),
-        mensaje: message,
+        mensaje: message.replace(/\n+/g, ' | '),
       });
       fetch(cfg.webhook, { method: 'POST', mode: 'no-cors', keepalive: true, body: d }).catch(() => {});
     } catch {}

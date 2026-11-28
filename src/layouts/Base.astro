@@ -53,7 +53,21 @@ const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('H
         <li><a class="l" href={`${p}#visitanos`}>Visítenos</a></li>
         <li><a class="btn light" href={reserve} target="_blank" rel="noopener">Reservar mesa</a></li>
       </ul>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mnav">
+        <span></span><span></span>
+      </button>
     </header>
+
+    <nav class="mnav" id="mnav" aria-label="Menú principal" aria-hidden="true">
+      <ul>
+        <li><a href={`${p}#nosotros`}>Nosotros</a></li>
+        <li><a href="/menu">Menú</a></li>
+        <li><a href="/salones">Salones</a></li>
+        <li><a href="/navidad">Navidad</a></li>
+        <li><a href={`${p}#visitanos`}>Visítenos</a></li>
+      </ul>
+      <a class="btn solid-gold" href={reserve} target="_blank" rel="noopener">Reservar mesa</a>
+    </nav>
 
     <slot />
 
@@ -140,6 +154,22 @@ const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('H
       const totop = document.getElementById('totop');
       const hero = document.querySelector<HTMLElement>('[data-hero]');
       const par = document.querySelectorAll<HTMLElement>('[data-parallax]');
+
+      // Mobile menu
+      const burger = document.getElementById('burger');
+      const mnav = document.getElementById('mnav');
+      const setMenu = (open: boolean) => {
+        nav?.classList.toggle('menu-open', open);
+        mnav?.classList.toggle('open', open);
+        burger?.setAttribute('aria-expanded', String(open));
+        burger?.setAttribute('aria-label', open ? 'Cerrar menú' : 'Abrir menú');
+        mnav?.setAttribute('aria-hidden', String(!open));
+        document.documentElement.style.overflow = open ? 'hidden' : '';
+      };
+      burger?.addEventListener('click', () => setMenu(!mnav?.classList.contains('open')));
+      mnav?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setMenu(false)));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      window.matchMedia('(min-width: 901px)').addEventListener('change', (e) => { if (e.matches) setMenu(false); });
 
       totop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
 
