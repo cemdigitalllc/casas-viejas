@@ -216,6 +216,16 @@ const types = [
       <h2>Su estimado</h2>
       <p class="sub">Revise todo. Al enviar, se abre WhatsApp con el mensaje listo.</p>
       <div id="sum-body" data-summary-body></div>
+      <div class="pay-box">
+        <div class="sum-h"><span>Datos para el pago</span></div>
+        <p class="pay-note">Se reserva con el 50%. También puede pagar el total de una vez.</p>
+        <dl class="pay-list">
+          <div><dt>Banco</dt><dd>{business.bank.bank}</dd></div>
+          <div><dt>Tipo de cuenta</dt><dd>{business.bank.accountType}</dd></div>
+          <div><dt>Cuenta No.</dt><dd class="pay-num">{business.bank.accountNumber}</dd></div>
+          <div><dt>A nombre de</dt><dd>{business.bank.accountName}</dd></div>
+        </dl>
+      </div>
       <p class="fine" style="text-align:left;max-width:640px;margin:16px auto 0">Es un estimado. Para reservar se requiere el 50% del precio total. Confirmamos precio final y disponibilidad por WhatsApp. No se hace ningún cobro en línea.</p>
     </section>
   </form>

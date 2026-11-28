@@ -11,6 +11,13 @@ export const business = {
   leadsWebhook: 'https://hook.us2.make.com/79plfd5901xtzvla6xk2dhybttvbn3vr',
   // Email printed on the restaurant's own menu.
   email: 'comidascasasviejas@yahoo.es',
+  // Bank details for paying the 50% reservation (or the full amount) up front.
+  bank: {
+    bank: 'BAC',
+    accountType: 'Cuenta de Cheques',
+    accountNumber: '730295521',
+    accountName: 'Operadora Nacional S. de R.L. de C.V.',
+  },
   address: '10 Calle, 10 Avenida NO, Barrio Los Andes, San Pedro Sula',
   hours: 'Lunes a domingo, 7:00 AM a 10:00 PM',
   mapsUrl:
