@@ -1,0 +1,168 @@
+---
+import '../styles/builder.css';
+import '../styles/menu-page.css';
+import Base from '../layouts/Base.astro';
+import { business } from '../data/config';
+import { casasViejas, bebidas, tacoBirria, money } from '../data/menu';
+
+const title = 'Menú | Casas Viejas, San Pedro Sula';
+const description =
+  'Menú completo de Casas Viejas con precios: desayunos, sopas, platos fuertes, mariscos, café y postres. Barrio Los Andes, San Pedro Sula.';
+const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola Casas Viejas, quisiera reservar una mesa.')}`;
+---
+
+<Base title={title} description={description} ogImage="/images/sombreros-banca.jpg">
+  <main>
+    <section class="page-hero on-dark" data-hero>
+      <img src="/images/sombreros-banca.jpg" alt="Pared de sombreros con el letrero Casas Viejas y una banca de madera" style="object-position:50% 52%" />
+      <div class="inner">
+        <p class="caption">Nuestro menú</p>
+        <h1>Cocina hondureña, al horno de barro.</h1>
+        <p class="lead one-line">Desayunos, sopas, platos fuertes, mariscos y café. Todos los días de 7:00 AM a 10:00 PM.</p>
+        <div class="cta">
+          <a class="btn solid-gold" href={reserve} target="_blank" rel="noopener">Reservar mesa</a>
+          <a class="btn light" href="/navidad">Cena de Navidad</a>
+        </div>
+      </div>
+    </section>
+
+    <nav class="menu-nav" aria-label="Secciones del menú" id="menu-nav">
+      <div class="menu-nav-in">
+        {casasViejas.map((c) => <a href={`#${c.id}`}>{c.title}</a>)}
+        <a href="#bebidas">Bebidas</a>
+        <a href="#birria">Taco Birria</a>
+      </div>
+    </nav>
+
+    {casasViejas.map((c, i) => (
+      <section class={`menu-sec ${i % 2 === 0 ? 'bg-cream' : ''}`} id={c.id}>
+        <div class="ms-grid">
+          <header class="ms-head">
+            <p class="caption">{String(i + 1).padStart(2, '0')}</p>
+            <h2 class="h sm">{c.title}</h2>
+            {c.intro && <p class="lead">{c.intro}</p>}
+            {c.photo && (
+              <div class="photo ms-photo"><img src={c.photo} alt={c.alt} loading="lazy" /></div>
+            )}
+          </header>
+          <ul class="dishes">
+            {c.items.map((it) => (
+              <li>
+                <div class="dh"><h3>{it.n}</h3><span class="dots" aria-hidden="true"></span><span class="pr">{money(it.p)}</span></div>
+                {it.d && <p>{it.d}</p>}
+              </li>
+            ))}
+          </ul>
+        </div>
+        {c.id === 'cafe' && <p class="tax-note">Precios incluyen 15% de impuesto.</p>}
+      </section>
+    ))}
+
+    <section class="menu-sec bg-cream" id="bebidas">
+      <div class="ms-grid">
+        <header class="ms-head">
+          <p class="caption">{String(casasViejas.length + 1).padStart(2, '0')}</p>
+          <h2 class="h sm">Bebidas</h2>
+          <p class="lead">Refrescos naturales y gaseosas para acompañar su plato.</p>
+        </header>
+        <div class="drinks">
+          {Object.values(bebidas).map((b) => (
+            <div class="dr-col">
+              <div class="dh"><h3>{b.title}</h3><span class="dots" aria-hidden="true"></span><span class="pr">{money(b.p)}</span></div>
+              <ul>{b.items.map((x) => <li>{x}</li>)}</ul>
+            </div>
+          ))}
+        </div>
+      </div>
+      <p class="tax-note">Precios incluyen 15% de impuesto.</p>
+    </section>
+
+    <section class="tbx" id="birria">
+      <div class="tbx-top">
+        <img class="tbx-logo" src="/taco-birria.png" alt="Logo de Taco Birria" loading="lazy" />
+        <div>
+          <p class="caption">En el mismo local</p>
+          <h2 class="h sm">Taco Birria, Los Andes.</h2>
+          <p class="lead">Nuestro restaurante hermano. Tacos de birria, gringas, burritos, nachos y más.</p>
+          <ul class="tbx-info">
+            <li>{tacoBirria.info.address}</li>
+            <li>Tel. {tacoBirria.info.phone}</li>
+            <li>{tacoBirria.info.hours}</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="tbx-cards">
+        {tacoBirria.cards.map((c) => (
+          <article class="tbx-card">
+            <h3>{c.title}</h3>
+            <p>{c.d}</p>
+            <ul>
+              {c.rows.map((r) => <li><span>{r.k}</span><span class="dots" aria-hidden="true"></span><span class="pr">{money(r.p)}</span></li>)}
+            </ul>
+          </article>
+        ))}
+      </div>
+
+      <div class="tbx-two">
+        <article class="tbx-card">
+          <h3>Entradas</h3>
+          <ul class="plain">
+            {tacoBirria.entradas.map((it) => (
+              <li><div class="dh"><span>{it.n}</span><span class="dots" aria-hidden="true"></span><span class="pr">{money(it.p)}</span></div>{it.d && <small>{it.d}</small>}</li>
+            ))}
+          </ul>
+        </article>
+        <article class="tbx-card">
+          <h3>Taco especial</h3>
+          <ul class="plain">
+            <li><div class="dh"><span>{tacoBirria.especial.n}</span><span class="dots" aria-hidden="true"></span><span class="pr">{money(tacoBirria.especial.p)}</span></div><small>{tacoBirria.especial.d}</small></li>
+          </ul>
+          <p class="tbx-note">Refrescos y gaseosas al mismo precio que en el menú de Casas Viejas.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="menu-cta on-dark">
+      <img src="/images/estufa-antigua.jpg" alt="" aria-hidden="true" loading="lazy" />
+      <div class="inner">
+        <p class="caption">Reservas y eventos</p>
+        <h2 class="h">Lo esperamos en Casas Viejas.</h2>
+        <p class="lead">Reserve su mesa por WhatsApp. También armamos cenas para grupos y eventos.</p>
+        <p class="cta">
+          <a class="btn solid-gold" href={reserve} target="_blank" rel="noopener">Reservar mesa</a>
+          <a class="btn light" href="/navidad">Armar mi cena de Navidad</a>
+        </p>
+      </div>
+    </section>
+  </main>
+<script>
+  // Keep the category bar under the header and highlight the section being read (cheap, runs once per frame)
+  const nav = document.getElementById('nav');
+  const bar = document.getElementById('menu-nav');
+  const track = bar?.querySelector<HTMLElement>('.menu-nav-in');
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('#menu-nav a')];
+  const secs = links.map((a) => document.querySelector(a.getAttribute('href')!)).filter(Boolean) as HTMLElement[];
+  let active = '';
+  let busy = false;
+  const update = () => {
+    busy = false;
+    if (nav && bar) bar.style.top = `${nav.offsetHeight}px`;
+    let cur = secs[0];
+    for (const s of secs) if (s.getBoundingClientRect().top < 200) cur = s;
+    if (cur.id === active) return;
+    active = cur.id;
+    links.forEach((a) => {
+      const on = a.getAttribute('href') === `#${active}`;
+      a.classList.toggle('on', on);
+      if (on && track) track.scrollLeft = Math.max(0, a.offsetLeft - 24);
+    });
+  };
+  const tick = () => { if (!busy) { busy = true; requestAnimationFrame(update); } };
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  nav?.addEventListener('transitionend', tick);
+  update();
+</script>
+</Base>
+

@@ -1,0 +1,193 @@
+---
+import '../styles/global.css';
+import '../styles/motion.css';
+import { business } from '../data/config';
+
+const {
+  title,
+  description,
+  ogImage = '/images/navidad-fondo.jpg',
+  schema = null,
+} = Astro.props;
+
+const home = Astro.url.pathname === '/';
+const p = home ? '' : '/';
+const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola Casas Viejas, quisiera reservar una mesa.')}`;
+---
+
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:type" content="website" />
+    <meta name="theme-color" content="#292622" />
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
+    <link rel="icon" href="/favicon-16.png" type="image/png" sizes="16x16" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap" rel="stylesheet" />
+    <link href="https://api.fontshare.com/v2/css?f[]=satoshi@500,700&display=swap" rel="stylesheet" />
+    <script is:inline>document.documentElement.classList.add('js');</script>
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
+  </head>
+  <body>
+    <header class="nav" id="nav">
+      <a class="mark" href="/" aria-label="Casas Viejas, inicio">
+        <img class="on-dark-logo" src="/logo-light.png" alt="Casas Viejas" />
+        <img class="on-light" src="/logo-color.png" alt="" aria-hidden="true" />
+      </a>
+      <ul>
+        <li><a class="l" href={`${p}#nosotros`}>Nosotros</a></li>
+        <li><a class="l" href="/menu">Menú</a></li>
+        <li><a class="l" href="/salones">Salones</a></li>
+        <li><a class="l" href="/navidad">Navidad</a></li>
+        <li><a class="l" href={`${p}#visitanos`}>Visítenos</a></li>
+        <li><a class="btn light" href={reserve} target="_blank" rel="noopener">Reservar mesa</a></li>
+      </ul>
+    </header>
+
+    <slot />
+
+    <footer class="site">
+      <div class="f-grid" data-stagger>
+        <div class="f-brand">
+          <h2 class="f-h">Explorar</h2>
+          <ul class="f-links">
+            <li><a href={`${p}#nosotros`}>Nosotros</a></li>
+            <li><a href={`${p}#resenas`}>Reseñas</a></li>
+            <li><a href="/menu">Menú</a></li>
+            <li><a href={`${p}#galeria`}>Galería</a></li>
+            <li><a href="/navidad">Cena de Navidad</a></li>
+            <li><a href={`${p}#preguntas`}>Preguntas</a></li>
+            <li><a href={`${p}#visitanos`}>Visítenos</a></li>
+          </ul>
+          <img src="/logo-light.png" alt="Casas Viejas" />
+          <p>Cocina hondureña al horno de barro, en el corazón de San Pedro Sula. Desayunos, almuerzos y cenas para celebrar.</p>
+        </div>
+
+        <div>
+          <h2 class="f-h">Nuestra cocina</h2>
+          <ul class="f-links">
+            <li><a href="/menu#desayunos">Desayunos</a></li>
+            <li><a href="/menu#sopas">Sopas</a></li>
+            <li><a href="/menu#fuertes">Platos fuertes</a></li>
+            <li><a href="/menu#fuertes">Pollo y cerdo horneado</a></li>
+            <li><a href="/menu#mariscos">Mariscos</a></li>
+            <li><a href="/menu#cafe">Café y postres</a></li>
+            <li><a href="/menu#birria">Tacos de birria</a></li>
+            <li><a href="/navidad">Cenas navideñas</a></li>
+            <li><a href={`${p}#galeria`}>Eventos y celebraciones</a></li>
+          </ul>
+        </div>
+
+        <div class="f-contact">
+          <h2 class="f-h">Contacto</h2>
+          <p><a href={`https://wa.me/${business.whatsapp}`} target="_blank" rel="noopener">{business.phoneDisplay}</a></p>
+          <p><a href={`mailto:${business.email}`}>{business.email}</a></p>
+          <p>{business.address}</p>
+          <span class="lab">Horario</span>
+          <p>{business.hours}</p>
+          <div class="f-social">
+            <a href={business.facebook} target="_blank" rel="noopener" aria-label="Facebook">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11" fill="#1877F2"/><path fill="#fff" d="M13.2 19v-6.2h2.1l.4-2.6h-2.5V8.6c0-.8.3-1.3 1.4-1.3h1.2V5.1c-.2 0-1-.1-1.9-.1-2 0-3.3 1.2-3.3 3.4v1.8H8.6v2.6h2.1V19h2.5z"/></svg>
+            </a>
+            <a href={business.instagram} target="_blank" rel="noopener" aria-label="Instagram">
+              <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="ig-g" x1="2" y1="22" x2="22" y2="2" gradientUnits="userSpaceOnUse">
+                    <stop offset="0" stop-color="#FEDA75"/><stop offset="0.3" stop-color="#FA7E1E"/><stop offset="0.55" stop-color="#D62976"/><stop offset="0.8" stop-color="#962FBF"/><stop offset="1" stop-color="#4F5BD5"/>
+                  </linearGradient>
+                </defs>
+                <rect x="3" y="3" width="18" height="18" rx="5" stroke="url(#ig-g)" stroke-width="2"/>
+                <circle cx="12" cy="12" r="4.2" stroke="url(#ig-g)" stroke-width="2"/>
+                <circle cx="17.4" cy="6.6" r="1.2" fill="url(#ig-g)"/>
+              </svg>
+            </a>
+            <a href={business.tiktok} target="_blank" rel="noopener" aria-label="TikTok">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path transform="translate(-0.9 -0.7)" fill="#25F4EE" d="M16.6 3c.3 2.3 1.7 3.8 3.9 4v3a7.3 7.3 0 0 1-3.8-1.2v6.3a5.8 5.8 0 1 1-5-5.8v3.1a2.8 2.8 0 1 0 2 2.7V3h2.9z"/>
+                <path transform="translate(0.9 0.7)" fill="#FE2C55" d="M16.6 3c.3 2.3 1.7 3.8 3.9 4v3a7.3 7.3 0 0 1-3.8-1.2v6.3a5.8 5.8 0 1 1-5-5.8v3.1a2.8 2.8 0 1 0 2 2.7V3h2.9z"/>
+                <path fill="#fff" d="M16.6 3c.3 2.3 1.7 3.8 3.9 4v3a7.3 7.3 0 0 1-3.8-1.2v6.3a5.8 5.8 0 1 1-5-5.8v3.1a2.8 2.8 0 1 0 2 2.7V3h2.9z"/>
+              </svg>
+            </a>
+          </div>
+          <a class="btn solid-gold f-cta" href={reserve} target="_blank" rel="noopener">Reservar mesa</a>
+        </div>
+      </div>
+
+      <div class="f-bottom">
+        <span>© 2026 Casas Viejas. Todos los derechos reservados.</span>
+        <span>Sabor catracho, hecho a la leña.</span>
+      </div>
+    </footer>
+
+    <button class="totop" id="totop" aria-label="Volver arriba">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 15l7-7 7 7"/></svg>
+    </button>
+
+    <script>
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const nav = document.getElementById('nav');
+      const totop = document.getElementById('totop');
+      const hero = document.querySelector<HTMLElement>('[data-hero]');
+      const par = document.querySelectorAll<HTMLElement>('[data-parallax]');
+
+      totop?.addEventListener('click', () => window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+
+      let ticking = false;
+      const onScroll = () => {
+        const y = window.scrollY;
+        const limit = (hero?.offsetHeight ?? 160) - 90;
+        nav?.classList.toggle('solid', y > limit);
+        totop?.classList.toggle('show', y > window.innerHeight);
+        if (!reduce) par.forEach((el) => {
+          const box = (el.parentElement as HTMLElement).getBoundingClientRect();
+          const vh = window.innerHeight;
+          if (box.bottom < -100 || box.top > vh + 100) return;
+          // -1 when the section is entering from below, 1 when leaving at the top
+          const p = Math.max(-1, Math.min(1, (box.top + box.height / 2 - vh / 2) / (vh / 2 + box.height / 2)));
+          const shift = Math.min(60, box.height * 0.08);
+          const scale = 1 + (2 * shift) / box.height;
+          el.style.transform = `translate3d(0, ${(-p * shift).toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+        });
+        ticking = false;
+      };
+      window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(onScroll); } }, { passive: true });
+      onScroll();
+      // Re-sync when the page is restored, resized or the tab returns, and once scrolling settles
+      let settle: number;
+      window.addEventListener('scroll', () => { clearTimeout(settle); settle = window.setTimeout(onScroll, 140); }, { passive: true });
+      window.addEventListener('pageshow', onScroll);
+      window.addEventListener('resize', onScroll);
+      document.addEventListener('visibilitychange', onScroll);
+
+      // Scroll reveal
+      document.querySelectorAll<HTMLElement>('[data-stagger]').forEach((parent) => {
+        [...parent.children].forEach((c, i) => {
+          const el = c as HTMLElement;
+          if (!el.dataset.reveal) el.dataset.reveal = 'up';
+          el.style.setProperty('--d', `${i * 90}ms`);
+        });
+      });
+      const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
+      if (reduce || !('IntersectionObserver' in window)) {
+        items.forEach((el) => el.classList.add('in'));
+      } else {
+        const io = new IntersectionObserver(
+          (entries) => entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
+          { threshold: 0.14, rootMargin: '0px 0px -6% 0px' }
+        );
+        items.forEach((el) => io.observe(el));
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+---
+import '../styles/builder.css';
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import BuilderForm from '../components/BuilderForm.astro';
+import { rules } from '../data/config';
+
+const title = 'Arme su cena de Navidad | Casas Viejas, San Pedro Sula';
+const description =
+  'Elija su plato, vea el costo al instante y reserve su cena de Navidad en Casas Viejas, San Pedro Sula.';
+---
+
+<Base title={title} description={description} ogImage="/images/navidad-hero.jpg">
+  <main>
+    <section class="page-hero on-dark" data-hero style="padding-bottom:clamp(56px,8vw,96px)">
+      <img src="/images/navidad-hero.jpg" alt="Mesa navideña con luces doradas, sillas y adornos" style="object-position:50% 50%" data-parallax />
+      <div class="inner">
+        <p class="caption">Cenas navideñas 2026</p>
+        <h1>Arme su cena de Navidad.</h1>
+        <p class="lead">Elija su menú paso a paso, vea el costo al instante y envíenos su estimado por WhatsApp. Para grupos desde {rules.minGuests} personas.</p>
+        <div class="cta">
+          <a class="btn solid-gold" href="#armar">Empezar ahora</a>
+          <a class="btn light" href="#como">Cómo funciona</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="how bg-cream" id="como">
+      <p class="caption" data-reveal>Cómo funciona</p>
+      <h2 class="h sm" data-reveal>Tres pasos y su fecha queda lista.</h2>
+      <div class="cols" data-stagger>
+        <div class="col">
+          <div class="ic"><Icon name="fork-knife" size={40} /></div>
+          <div class="n">01</div>
+          <h3>Arme su menú</h3>
+          <p>Elija su plato, su postre y los extras. El total se actualiza al instante.</p>
+        </div>
+        <div class="col">
+          <div class="ic"><Icon name="whatsapp-logo" size={40} /></div>
+          <div class="n">02</div>
+          <h3>Envíenos el estimado</h3>
+          <p>Con un toque se abre WhatsApp con todos los detalles de su evento ya escritos.</p>
+        </div>
+        <div class="col">
+          <div class="ic"><Icon name="calendar-check" size={40} /></div>
+          <div class="n">03</div>
+          <h3>Confirmamos su fecha</h3>
+          <p>Revisamos disponibilidad y confirmamos el precio final. Para reservar se requiere el 50% del total.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="builder" id="armar">
+      <BuilderForm />
+    </section>
+  </main>
+</Base>

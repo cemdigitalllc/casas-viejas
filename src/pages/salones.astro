@@ -1,0 +1,70 @@
+---
+import '../styles/builder.css';
+import '../styles/menu-page.css';
+import '../styles/salones.css';
+import Base from '../layouts/Base.astro';
+import { business } from '../data/config';
+import { climatizadas, aireLibre } from '../data/salones';
+
+const title = 'Salones y áreas | Casas Viejas, San Pedro Sula';
+const description = 'Cuatro áreas climatizadas y dos al aire libre en Casas Viejas, Barrio Los Andes, San Pedro Sula.';
+const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola Casas Viejas, quisiera información sobre los salones.')}`;
+
+const groups = [
+  { id: 'climatizadas', caption: '', title: 'Áreas climatizadas', list: climatizadas, bg: 'bg-cream' },
+  { id: 'aire-libre', caption: '', title: 'Áreas ambiente natural', list: aireLibre, bg: '' },
+];
+---
+
+<Base title={title} description={description} ogImage="/images/salones/principal/02.webp">
+  <main>
+    <section class="page-hero on-dark" data-hero>
+      <img src="/images/salones/las-hamacas/01.webp" alt="Área Las Hamacas con techo cubierto de plantas" style="object-position:50% 40%" data-parallax />
+      <div class="inner">
+        <p class="caption">Nuestros espacios</p>
+        <h1>Salones y áreas.</h1>
+        <p class="lead one-line">Cuatro áreas climatizadas y dos al aire libre.</p>
+        <div class="cta">
+          <a class="btn solid-gold" href={reserve} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn light" href="/navidad">Cena de Navidad</a>
+        </div>
+      </div>
+    </section>
+
+    {groups.map((g) => (
+      <section class={`sal-group ${g.bg}`} id={g.id}>
+        <header class="sal-head">
+          {g.caption && <p class="caption">{g.caption}</p>}
+          <h2 class="h sm">{g.title}</h2>
+        </header>
+        {g.list.map((a) => (
+          <article class="sal-area" id={a.id}>
+            <h3>{a.name}</h3>
+            {a.pending ? (
+              <p class="sal-pending">Fotos próximamente.</p>
+            ) : (
+              <div class={`sal-photos ${a.photos.length === 1 ? 'one' : ''}`}>
+                {a.photos.map((ph, i) => (
+                  <figure class="photo"><img src={ph.src} alt={ph.alt} loading="lazy" decoding="async" /></figure>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </section>
+    ))}
+
+    <section class="menu-cta on-dark">
+      <img src="/images/salones/principal/01.webp" alt="" aria-hidden="true" loading="lazy" style="object-position:50% 40%" />
+      <div class="inner">
+        <p class="caption">Reservas y eventos</p>
+        <h2 class="h one-line-h">Escríbanos y reserve su área.</h2>
+        <p class="lead">Cuéntenos la fecha y cuántas personas serán.</p>
+        <p class="cta">
+          <a class="btn solid-gold" href={reserve} target="_blank" rel="noopener">Escribir por WhatsApp</a>
+          <a class="btn light" href="/navidad">Armar mi cena de Navidad</a>
+        </p>
+      </div>
+    </section>
+  </main>
+</Base>

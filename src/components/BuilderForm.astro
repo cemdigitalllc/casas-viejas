@@ -1,0 +1,647 @@
+---
+import Icon from './Icon.astro';
+import { categories, addons, areas, rules, business } from '../data/config';
+import { areaCovers } from '../data/salones';
+const fmt = (n: number) => `${rules.currency} ${n.toLocaleString('en-US')}`;
+const catIcon: Record<string, string> = {
+  plato: 'drumstick',
+  postre: 'cake',
+};
+const types = [
+  { v: 'Cena familiar', i: 'house-line' },
+  { v: 'Cena de empresa', i: 'buildings' },
+  { v: 'Cena con amigos', i: 'users-three' },
+  { v: 'Otro evento', i: 'sparkle' },
+];
+---
+
+<div class="bld" id="bld" data-config={JSON.stringify({
+  rules,
+  whatsapp: business.whatsapp,
+  categories: categories.map((c) => ({ id: c.id, title: c.title, max: c.max })),
+})}>
+  <div class="bld-top">
+    <p class="caption" id="bld-label">Paso 1</p>
+    <div class="progress" aria-hidden="true"><i id="bld-bar"></i></div>
+  </div>
+
+  <form class="bld-stage" id="bld-form" novalidate onsubmit="return false">
+    <!-- Event -->
+    <section class="bstep" data-step data-title="Su evento">
+      <div class="bicon"><Icon name="confetti" size={44} /></div>
+      <h2>¿Qué vamos a celebrar?</h2>
+      <p class="sub">Cuéntenos del evento y cuántas personas serán.</p>
+      <div class="tiles c4" role="radiogroup" aria-label="Tipo de evento">
+        {types.map((t, i) => (
+          <label class="tile">
+            <input type="radio" name="type" value={t.v} checked={i === 0} />
+            <span><Icon name={t.i} size={30} />{t.v}</span>
+          </label>
+        ))}
+      </div>
+      <div class="guests">
+        <div class="big-stepper">
+          <button type="button" data-guests="-1" aria-label="Quitar una persona">Menos</button>
+          <input id="guests" name="guests" type="number" min={rules.minGuests} max={rules.maxGuests} value="20" inputmode="numeric" aria-label="Número de personas" />
+          <button type="button" class="plus" data-guests="1" aria-label="Agregar una persona">Más</button>
+        </div>
+        <p class="hint-line">De {rules.minGuests} a {rules.maxGuests} personas.</p>
+        <div class="err" data-err="guests"></div>
+      </div>
+    </section>
+
+    <!-- Date and service -->
+    <section class="bstep" data-step data-title="Fecha y servicio" hidden>
+      <div class="bicon"><Icon name="calendar-check" size={44} /></div>
+      <h2>¿Cuándo y dónde?</h2>
+      <p class="sub">Su evento incluye {rules.includedHours} horas. Cerrado el 24, 25 y 31 de diciembre y el 1 de enero.</p>
+      <div class="fields dt" style="margin-bottom:18px">
+        <div class="field">
+          <label for="date-btn">Fecha del evento</label>
+          <input id="date" name="date" type="hidden" />
+          <button type="button" class="dp-btn" id="date-btn" aria-haspopup="dialog" aria-expanded="false">
+            <span id="date-label" class="ph-text">Elegir fecha</span>
+            <Icon name="calendar-blank" size={20} />
+          </button>
+          <div class="cal" id="cal" role="dialog" aria-label="Elegir fecha"></div>
+          <div class="err" data-err="date"></div>
+        </div>
+        <div class="field">
+          <label for="time-btn">Hora</label>
+          <input id="time" name="time" type="hidden" value="19:00" />
+          <button type="button" class="dp-btn" id="time-btn" aria-haspopup="dialog" aria-expanded="false">
+            <span id="time-label" class="ph-text has">7:00 PM</span>
+            <Icon name="clock" size={20} />
+          </button>
+          <div class="cal tcal" id="tcal" role="dialog" aria-label="Elegir hora"></div>
+        </div>
+      </div>
+      <div id="area-wrap">
+        <p class="hint-line" style="margin-bottom:12px">¿Dónde prefiere sentarse?</p>
+        <div class="tiles c2" role="radiogroup" aria-label="Área del restaurante" style="margin-bottom:0">
+          {areas.map((t, i) => (
+            <label class="tile">
+              <input type="radio" name="area" value={t.v} checked={i === 0} />
+              <span class="ph">
+                <img src={t.v === 'Área climatizada' ? areaCovers.climatizada : areaCovers['aire-libre']} alt="" loading="lazy" />
+                <b>{t.v}</b>
+              </span>
+            </label>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Kids -->
+    <section class="bstep" data-step data-title="Niños" hidden>
+      <div class="bicon"><Icon name="baby" size={44} /></div>
+      <h2>¿Habrá niños?</h2>
+      <p class="sub">Cada niño con menú infantil cambia el plato de adulto por uno de {fmt(rules.kidsPrice ?? 0)}. Es de dedos de pollo.</p>
+      <div class="tiles c2" role="radiogroup" aria-label="¿Habrá niños?">
+        <label class="tile"><input type="radio" name="kids" value="no" checked /><span><Icon name="users-three" size={30} />No, solo adultos</span></label>
+        <label class="tile"><input type="radio" name="kids" value="yes" /><span><Icon name="baby" size={30} />Sí, habrá niños</span></label>
+      </div>
+      <div id="kids-wrap" class="reveal-box">
+        <div class="rb-in">
+        <div class="fields">
+          <div class="field">
+            <label for="kidsn">¿Cuántos niños?</label>
+            <input id="kidsn" name="kidsn" type="number" min="1" value="1" inputmode="numeric" />
+            <div class="err" data-err="kids"></div>
+          </div>
+        </div>
+        <div class="tiles c2" role="radiogroup" aria-label="Menú infantil" style="margin-top:20px;margin-bottom:0">
+          <label class="tile"><input type="radio" name="kidplate" value="yes" checked /><span><Icon name="fork-knife" size={30} />Menú infantil, {fmt(rules.kidsPrice ?? 0)} c/u</span></label>
+          <label class="tile"><input type="radio" name="kidplate" value="no" /><span><Icon name="prohibit" size={30} />No hace falta</span></label>
+        </div>
+        <p class="hint-line" style="margin-top:12px">Los niños sin menú infantil no se cobran.</p>
+      </div>
+      </div>
+    </section>
+
+    <!-- Menu categories -->
+    {categories.map((c) => (
+      <section class="bstep" data-step data-title={c.title} data-cat={c.id} data-max={c.max} data-required={c.required ? 'true' : 'false'} hidden>
+        <div class="bicon"><Icon name={catIcon[c.id] ?? 'fire'} size={44} /></div>
+        <h2>{c.title}</h2>
+        <p class="sub">{c.hint} <span data-count></span></p>
+        <div class="rows">
+          {c.options.map((o) => (
+            <label class="row">
+              <input type="checkbox" data-kind="item" data-cat={c.id} data-id={o.id} data-price={o.price} data-label={o.label} />
+              <span class="mark" aria-hidden="true"></span>
+              <span class="grow">
+                <span class="name">{o.label}</span>
+                {o.desc && <span class="desc">{o.desc}</span>}
+              </span>
+              <span class="price">{o.price ? fmt(o.price) : 'Incluido'}{o.price ? <small> p/p</small> : null}</span>
+            </label>
+          ))}
+        </div>
+        <div class="err" data-err={c.id}></div>
+      </section>
+    ))}
+
+    <!-- Extras -->
+    <section class="bstep" data-step data-title="Extras" hidden>
+      <div class="bicon"><Icon name="gift" size={44} /></div>
+      <h2>¿Algún extra?</h2>
+      <p class="sub">Opcional. Su evento incluye {rules.includedHours} horas.</p>
+      <div class="rows">
+        {addons.map((a) =>
+          a.kind === 'flat' ? (
+            <label class="row">
+              <input type="checkbox" data-kind="addon-flat" data-min={a.minGuests ?? 0} data-id={a.id} data-price={a.price} data-label={a.label} />
+              <span class="mark" aria-hidden="true"></span>
+              <span class="grow">
+                <span class="name">{a.label}</span>
+                {a.desc && <span class="desc">{a.desc}</span>}
+              </span>
+              <span class="price">{fmt(a.price)}</span>
+            </label>
+          ) : (
+            <div class="row unit">
+              <span class="grow">
+                <span class="name">{a.label}</span>
+                {a.desc && <span class="desc">{a.desc}</span>}
+                <span class="desc">{fmt(a.price)} por {a.unit}</span>
+              </span>
+              <div class="stepper" data-kind="addon-unit" data-id={a.id} data-price={a.price} data-label={a.label} data-unit={a.unit} data-max={a.max}>
+                <button type="button" data-step-btn="-1" aria-label="Menos">-</button>
+                <output>0</output>
+                <button type="button" data-step-btn="1" aria-label="Más">+</button>
+              </div>
+            </div>
+          )
+        )}
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="bstep" data-step data-title="Sus datos" hidden>
+      <div class="bicon"><Icon name="user-circle" size={44} /></div>
+      <h2>¿A nombre de quién?</h2>
+      <p class="sub">Para que podamos responderle por WhatsApp.</p>
+      <div class="fields">
+        <div class="field">
+          <label for="name">Su nombre</label>
+          <input id="name" name="name" type="text" autocomplete="name" placeholder="Nombre y apellido" />
+          <div class="err" data-err="name"></div>
+        </div>
+        <div class="field">
+          <label for="company">Empresa (opcional)</label>
+          <input id="company" name="company" type="text" placeholder="Nombre de la empresa" />
+        </div>
+        <div class="field">
+          <label for="phone">Teléfono o WhatsApp</label>
+          <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="9999-9999" required />
+          <div class="err" data-err="phone"></div>
+        </div>
+        <div class="field">
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" placeholder="correo@ejemplo.com" required />
+          <div class="err" data-err="email"></div>
+        </div>
+        <div class="field full">
+          <label for="notes">Notas, alergias o ideas especiales</label>
+          <textarea id="notes" name="notes" rows="3" placeholder="Cuéntenos lo que necesite"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- Summary -->
+    <section class="bstep" data-step data-title="Resumen" hidden>
+      <div class="bicon"><Icon name="receipt" size={44} /></div>
+      <h2>Su estimado</h2>
+      <p class="sub">Revise todo. Al enviar, se abre WhatsApp con el mensaje listo.</p>
+      <div id="sum-body" data-summary-body></div>
+      <p class="fine" style="text-align:left;max-width:640px;margin:16px auto 0">Es un estimado. Para reservar se requiere el 50% del precio total. Confirmamos precio final y disponibilidad por WhatsApp. No se hace ningún cobro en línea.</p>
+    </section>
+  </form>
+
+  <div class="bld-foot">
+    <div class="foot-total">
+      <small>Estimado total</small>
+      <strong id="bld-total">{fmt(0)}</strong>
+    </div>
+    <div class="foot-actions">
+      <button type="button" class="link-btn" id="bld-back">Atrás</button>
+      <button type="button" class="btn dark" id="bld-next">Siguiente</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  type Cfg = {
+    rules: {
+      currency: string; minGuests: number; maxGuests: number; taxRate: number; taxLabel: string; showTax: boolean;
+      serviceRate: number; serviceLabel: string; showService: boolean; minLeadDays: number; depositRate: number;
+      closedDays: string[]; kidsPrice: number | null; includedHours: number;
+      discounts: { minGuests: number; rate: number }[];
+    };
+    whatsapp: string;
+    categories: { id: string; title: string; max: number }[];
+  };
+
+  const root = document.getElementById('bld') as HTMLElement;
+  const cfg: Cfg = JSON.parse(root.dataset.config || '{}');
+  const form = document.getElementById('bld-form') as HTMLFormElement;
+  const steps = [...form.querySelectorAll<HTMLElement>('[data-step]')];
+  const nextBtn = document.getElementById('bld-next') as HTMLButtonElement;
+  const backBtn = document.getElementById('bld-back') as HTMLButtonElement;
+  const totalEl = document.getElementById('bld-total') as HTMLElement;
+  const labelEl = document.getElementById('bld-label') as HTMLElement;
+  const barEl = document.getElementById('bld-bar') as HTMLElement;
+  const body = document.getElementById('sum-body') as HTMLElement;
+  const $ = (id: string) => document.getElementById(id) as HTMLInputElement;
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const EASE = 'cubic-bezier(0.2, 0.7, 0.2, 1)';
+  const money = (n: number) => `${cfg.rules.currency} ${Math.round(n).toLocaleString('en-US')}`;
+  let cur = 0;
+  let busy = false;
+
+  const dateEl = $('date');
+  const min = new Date();
+  min.setDate(min.getDate() + cfg.rules.minLeadDays);
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const isoOf = (y: number, m: number, d: number) => `${y}-${pad(m + 1)}-${pad(d)}`;
+  dateEl.min = isoOf(min.getFullYear(), min.getMonth(), min.getDate());
+
+  // Custom calendar: closed days are crossed out and can't be picked (a native date input can't do that)
+  const cal = document.getElementById('cal') as HTMLElement;
+  const dBtn = document.getElementById('date-btn') as HTMLButtonElement;
+  const dLabel = document.getElementById('date-label') as HTMLElement;
+  const MONTHS = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+  const [minY, minM] = dateEl.min.split('-').map(Number);
+  let viewY = minY;
+  let viewM = minM - 1;
+  const isClosed = (m: number, d: number) => cfg.rules.closedDays.includes(`${pad(m + 1)}-${pad(d)}`);
+
+  function renderCal() {
+    const first = (new Date(viewY, viewM, 1).getDay() + 6) % 7;
+    const days = new Date(viewY, viewM + 1, 0).getDate();
+    const atMin = viewY === minY && viewM === minM - 1;
+    let h = `<div class="cal-head"><button type="button" class="cal-nav" data-nav="-1" aria-label="Mes anterior"${atMin ? ' disabled' : ''}>‹</button>`;
+    h += `<strong>${MONTHS[viewM]} ${viewY}</strong><button type="button" class="cal-nav" data-nav="1" aria-label="Mes siguiente">›</button></div>`;
+    h += '<div class="cal-grid">' + ['L', 'M', 'M', 'J', 'V', 'S', 'D'].map((w) => `<span class="cal-w">${w}</span>`).join('');
+    for (let i = 0; i < first; i++) h += '<span></span>';
+    for (let d = 1; d <= days; d++) {
+      const iso = isoOf(viewY, viewM, d);
+      const closed = isClosed(viewM, d);
+      const past = iso < dateEl.min;
+      const cls = ['cal-d', closed ? 'closed' : '', past ? 'past' : '', iso === dateEl.value ? 'sel' : ''].join(' ').trim();
+      h += `<button type="button" class="${cls}" data-iso="${iso}"${closed || past ? ' disabled' : ''}${closed ? ' title="Cerrado"' : ''}>${d}</button>`;
+    }
+    h += '</div><p class="cal-note"><s>24</s> <s>25</s> <s>31</s> de diciembre y <s>1</s> de enero: cerrado</p>';
+    cal.innerHTML = h;
+  }
+  function openCal(open: boolean) {
+    if (open) openT(false);
+    cal.classList.toggle('open', open);
+    dBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      if (dateEl.value) { const [y, m] = dateEl.value.split('-').map(Number); viewY = y; viewM = m - 1; }
+      renderCal();
+      requestAnimationFrame(() => cal.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }));
+    }
+  }
+  dBtn.addEventListener('click', () => openCal(!cal.classList.contains('open')));
+  cal.addEventListener('click', (e) => {
+    e.stopPropagation(); // the grid is re-rendered below, so the clicked node leaves the DOM; don't let the outside-click handler see it
+    const t = e.target as HTMLElement;
+    const nav = t.closest<HTMLElement>('[data-nav]');
+    if (nav) {
+      viewM += Number(nav.dataset.nav);
+      if (viewM < 0) { viewM = 11; viewY--; }
+      if (viewM > 11) { viewM = 0; viewY++; }
+      renderCal();
+      const g = cal.querySelector('.cal-grid');
+      if (g && !reduce) g.animate([{ opacity: 0, transform: `translateX(${Number(nav.dataset.nav) * 14}px)` }, { opacity: 1, transform: 'none' }], { duration: 320, easing: EASE });
+      return;
+    }
+    const day = t.closest<HTMLButtonElement>('[data-iso]');
+    if (day && !day.disabled) {
+      dateEl.value = day.dataset.iso!;
+      dLabel.textContent = formatDate(dateEl.value);
+      dLabel.classList.add('has');
+      setErr('date', '');
+      openCal(false);
+      dateEl.dispatchEvent(new Event('input', { bubbles: true }));
+    }
+  });
+  document.addEventListener('click', (e) => {
+    const f = (e.target as HTMLElement).closest('.field');
+    if (cal.classList.contains('open') && f !== cal.closest('.field')) openCal(false);
+    if (tcal.classList.contains('open') && f !== tcal.closest('.field')) openT(false);
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') { openCal(false); openT(false); } });
+
+  // Time picker, in the same style: 30-minute slots inside opening hours (7:00 AM to 10:00 PM)
+  const timeEl = $('time');
+  const tcal = document.getElementById('tcal') as HTMLElement;
+  const tBtn = document.getElementById('time-btn') as HTMLButtonElement;
+  const tLabel = document.getElementById('time-label') as HTMLElement;
+  const slots: string[] = [];
+  for (let m = 7 * 60; m <= 22 * 60; m += 30) slots.push(`${pad(Math.floor(m / 60))}:${pad(m % 60)}`);
+  const fmtTime = (v: string) => {
+    const [h, mi] = v.split(':').map(Number);
+    return `${h % 12 || 12}:${pad(mi)} ${h >= 12 ? 'PM' : 'AM'}`;
+  };
+  tLabel.textContent = fmtTime(timeEl.value);
+  function renderTime() {
+    tcal.innerHTML = '<div class="t-grid">' + slots.map((v) => `<button type="button" class="t-s${v === timeEl.value ? ' sel' : ''}" data-t="${v}">${fmtTime(v)}</button>`).join('') + '</div>';
+  }
+  function openT(open: boolean) {
+    if (open) openCal(false);
+    tcal.classList.toggle('open', open);
+    tBtn.setAttribute('aria-expanded', String(open));
+    if (open) {
+      renderTime();
+      const g = tcal.querySelector<HTMLElement>('.t-grid');
+      const sel = tcal.querySelector<HTMLElement>('.t-s.sel');
+      if (g && sel) g.scrollTop = sel.offsetTop - g.clientHeight / 2 + sel.offsetHeight / 2;
+      requestAnimationFrame(() => tcal.scrollIntoView({ block: 'nearest', behavior: reduce ? 'auto' : 'smooth' }));
+    }
+  }
+  tBtn.addEventListener('click', () => openT(!tcal.classList.contains('open')));
+  tcal.addEventListener('click', (e) => {
+    e.stopPropagation();
+    const b = (e.target as HTMLElement).closest<HTMLButtonElement>('[data-t]');
+    if (!b) return;
+    timeEl.value = b.dataset.t!;
+    tLabel.textContent = fmtTime(timeEl.value);
+    openT(false);
+    timeEl.dispatchEvent(new Event('input', { bubbles: true }));
+  });
+
+  const checkedVal = (name: string) => (form.querySelector(`input[name="${name}"]:checked`) as HTMLInputElement).value;
+
+  function enforceLimits() {
+    steps.filter((s) => s.dataset.cat).forEach((step) => {
+      const max = Number(step.dataset.max);
+      const boxes = [...step.querySelectorAll<HTMLInputElement>('input[data-kind="item"]')];
+      const checked = boxes.filter((b) => b.checked).length;
+      boxes.forEach((b) => { b.disabled = max > 1 && !b.checked && checked >= max; });
+      const c = step.querySelector('[data-count]');
+      if (c) c.textContent = `(${checked} de ${max})`;
+    });
+  }
+
+  function compute() {
+    const guests = Math.max(0, Number($('guests').value) || 0);
+    const hasKids = checkedVal('kids') === 'yes';
+    const kids = hasKids ? Math.max(0, Math.min(guests - 1, Number($('kidsn').value) || 0)) : 0;
+    const kidPlate = kids > 0 && checkedVal('kidplate') === 'yes';
+    const adults = guests - kids;
+    const items = [...form.querySelectorAll<HTMLInputElement>('input[data-kind="item"]:checked')].map((b) => ({
+      cat: b.dataset.cat!, label: b.dataset.label!, price: Number(b.dataset.price),
+    }));
+    const perPerson = items.reduce((s, i) => s + i.price, 0);
+    const food = perPerson * adults;
+    const kidsTotal = kidPlate && cfg.rules.kidsPrice ? kids * cfg.rules.kidsPrice : 0;
+    const extras: { label: string; total: number }[] = [];
+    form.querySelectorAll<HTMLInputElement>('input[data-kind="addon-flat"]:checked').forEach((b) => {
+      extras.push({ label: b.dataset.label!, total: Number(b.dataset.price) });
+    });
+    form.querySelectorAll<HTMLElement>('[data-kind="addon-unit"]').forEach((el) => {
+      const qty = Number(el.querySelector('output')!.textContent);
+      if (qty > 0) extras.push({ label: `${el.dataset.label} (x${qty})`, total: qty * Number(el.dataset.price) });
+    });
+    const extrasTotal = extras.reduce((s, e) => s + e.total, 0);
+    const tier = [...cfg.rules.discounts].sort((a, b) => b.minGuests - a.minGuests).find((d) => guests >= d.minGuests);
+    const discount = tier ? food * tier.rate : 0;
+    const subtotal = food - discount + extrasTotal + kidsTotal;
+    const service = cfg.rules.showService ? subtotal * cfg.rules.serviceRate : 0;
+    const tax = cfg.rules.showTax ? subtotal * cfg.rules.taxRate : 0;
+    return { guests, kids, kidPlate, adults, kidsTotal, items, perPerson, food, extras, tier, discount, subtotal, service, tax, total: subtotal + service + tax };
+  }
+
+  function formatDate(iso: string) {
+    const [y, m, d] = iso.split('-').map(Number);
+    return new Date(y, m - 1, d).toLocaleDateString('es-HN', { weekday: 'long', day: 'numeric', month: 'long' });
+  }
+
+  const menuIdx = () => steps.findIndex((s) => s.dataset.cat);
+  const extrasIdx = () => steps.findIndex((s) => s.dataset.title === 'Extras');
+
+  function areaTxt() {
+    return checkedVal('area');
+  }
+
+  function renderSummary() {
+    const c = compute();
+    let h = '';
+    h += `<div class="sum-block"><div class="sum-h"><span>Evento</span><button type="button" class="link-btn" data-goto="0">Editar</button></div>`;
+    h += `<div class="sum-row"><span>${checkedVal('type')}</span><span>${c.guests} personas</span></div>`;
+    if (c.kids) h += `<div class="sum-row"><span>${c.adults} adultos y ${c.kids} ${c.kids === 1 ? 'niño' : 'niños'}</span><span></span></div>`;
+    h += `<div class="sum-row"><span>${dateEl.value ? formatDate(dateEl.value) : 'Sin fecha'}, ${fmtTime($('time').value)}</span><span></span></div>`;
+    h += `<div class="sum-row"><span>${areaTxt()}</span><span></span></div></div>`;
+    h += `<div class="sum-block"><div class="sum-h"><span>Menú por adulto</span><button type="button" class="link-btn" data-goto="${menuIdx()}">Editar</button></div>`;
+    if (!c.items.length) h += '<div class="sum-row"><span>Sin platillos elegidos</span><span></span></div>';
+    c.items.forEach((i) => { h += `<div class="sum-row"><span>${i.label}</span><span>${i.price ? money(i.price) : 'Incluido'}</span></div>`; });
+    h += `<div class="sum-row strong"><span>Por adulto</span><span>${money(c.perPerson)}</span></div>`;
+    h += `<div class="sum-row"><span>${c.adults} adultos</span><span>${money(c.food)}</span></div>`;
+    if (c.kidPlate) h += `<div class="sum-row"><span>${c.kids} menú${c.kids === 1 ? '' : 's'} infantil${c.kids === 1 ? '' : 'es'} (${money(cfg.rules.kidsPrice || 0)} c/u)</span><span>${money(c.kidsTotal)}</span></div>`;
+    if (c.tier) h += `<div class="sum-row disc"><span>Descuento por grupo (${Math.round(c.tier.rate * 100)}%)</span><span>- ${money(c.discount)}</span></div>`;
+    h += '</div>';
+    if (c.extras.length) {
+      h += `<div class="sum-block"><div class="sum-h"><span>Extras</span><button type="button" class="link-btn" data-goto="${extrasIdx()}">Editar</button></div>`;
+      c.extras.forEach((e) => { h += `<div class="sum-row"><span>${e.label}</span><span>${money(e.total)}</span></div>`; });
+      h += '</div>';
+    }
+    h += '<div class="sum-block">';
+    h += `<div class="sum-row"><span>Subtotal</span><span>${money(c.subtotal)}</span></div>`;
+    if (cfg.rules.showService) h += `<div class="sum-row"><span>${cfg.rules.serviceLabel}</span><span>${money(c.service)}</span></div>`;
+    if (cfg.rules.showTax) h += `<div class="sum-row"><span>${cfg.rules.taxLabel}</span><span>${money(c.tax)}</span></div>`;
+    h += `<div class="sum-total"><span>Total estimado</span><strong>${money(c.total)}</strong></div>`;
+    h += `<div class="sum-row strong"><span>Para reservar (${Math.round(cfg.rules.depositRate * 100)}% del total)</span><span>${money(c.total * cfg.rules.depositRate)}</span></div>`;
+    if (c.guests > 0 && c.items.length) h += `<div class="sum-pp">${money(c.total / c.guests)} por persona</div>`;
+    h += '</div>';
+    body.innerHTML = h;
+  }
+
+  function setErr(name: string, msg: string) {
+    const el = form.querySelector(`[data-err="${name}"]`);
+    if (el) el.textContent = msg;
+  }
+
+  function validate(i: number): boolean {
+    const c = compute();
+    if (i === 0) {
+      setErr('guests', '');
+      if (c.guests < cfg.rules.minGuests) { setErr('guests', `El mínimo es de ${cfg.rules.minGuests} personas`); return false; }
+      if (c.guests > cfg.rules.maxGuests) { setErr('guests', `Para más de ${cfg.rules.maxGuests} personas, escríbanos directamente`); return false; }
+    }
+    if (i === 1) {
+      setErr('date', '');
+      if (!dateEl.value) { setErr('date', 'Elija una fecha'); return false; }
+      if (cfg.rules.closedDays.includes(dateEl.value.slice(5))) { setErr('date', 'Estamos cerrados el 24, 25 y 31 de diciembre y el 1 de enero'); return false; }
+      if (dateEl.value < dateEl.min) { setErr('date', 'Elija una fecha a partir de mañana'); return false; }
+    }
+    if (steps[i].dataset.title === 'Niños') {
+      setErr('kids', '');
+      if (checkedVal('kids') === 'yes') {
+        const n = Number($('kidsn').value) || 0;
+        if (n < 1 || n >= c.guests) { setErr('kids', `Los niños deben ser entre 1 y ${Math.max(1, c.guests - 1)}`); return false; }
+      }
+    }
+    const step = steps[i];
+    if (step.dataset.required === 'true') {
+      setErr(step.dataset.cat!, '');
+      if (!step.querySelector('input[data-kind="item"]:checked')) { setErr(step.dataset.cat!, 'Elija al menos una opción'); return false; }
+    }
+    if (i === steps.length - 2) {
+      setErr('name', ''); setErr('phone', ''); setErr('email', '');
+      let ok = true;
+      if (!$('name').value.trim()) { setErr('name', 'Escriba su nombre'); ok = false; }
+      if ($('phone').value.replace(/\D/g, '').length < 8) { setErr('phone', 'Escriba un teléfono válido'); ok = false; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) { setErr('email', 'Escriba un correo válido'); ok = false; }
+      if (!ok) return false;
+    }
+    return true;
+  }
+
+  function buildMessage(): string {
+    const c = compute();
+    const L = ['Hola Casas Viejas, quiero cotizar una cena de Navidad.', ''];
+    const company = $('company').value.trim();
+    L.push(`Nombre: ${$('name').value.trim()}${company ? ` (${company})` : ''}`);
+    L.push(`Teléfono: ${$('phone').value.trim()}`);
+    L.push(`Correo: ${$('email').value.trim()}`);
+    L.push(`Evento: ${checkedVal('type')}`);
+    L.push(`Fecha: ${formatDate(dateEl.value)}, ${fmtTime($('time').value)}`);
+    L.push(`Personas: ${c.guests}`);
+    if (c.kids) L.push(`Niños: ${c.kids} (${c.adults} adultos)${c.kidPlate ? `, con menú infantil de dedos de pollo: ${c.kids} x ${money(cfg.rules.kidsPrice || 0)} = ${money(c.kidsTotal)}` : ', sin menú infantil'}`);
+    L.push(`Área: ${areaTxt()}`);
+    L.push('', 'Menú (por adulto):');
+    cfg.categories.forEach((cat) => {
+      const picks = c.items.filter((i) => i.cat === cat.id).map((i) => i.label);
+      if (picks.length) L.push(`- ${cat.title}: ${picks.join(', ')}`);
+    });
+    if (c.extras.length) {
+      L.push('', 'Extras:');
+      c.extras.forEach((e) => L.push(`- ${e.label}: ${money(e.total)}`));
+    }
+    L.push('', `Por adulto: ${money(c.perPerson)}`);
+    if (c.tier) L.push(`Descuento por grupo: ${Math.round(c.tier.rate * 100)}%`);
+    L.push(`Subtotal: ${money(c.subtotal)}`);
+    if (cfg.rules.showService) L.push(`${cfg.rules.serviceLabel}: ${money(c.service)}`);
+    if (cfg.rules.showTax) L.push(`${cfg.rules.taxLabel}: ${money(c.tax)}`);
+    L.push(`Presupuesto estimado: ${money(c.total)}`);
+    L.push(`Para reservar (${Math.round(cfg.rules.depositRate * 100)}%): ${money(c.total * cfg.rules.depositRate)}`);
+    const notes = $('notes').value.trim();
+    if (notes) L.push('', `Notas: ${notes}`);
+    L.push('', 'Quedo atento a la confirmación de disponibilidad. Gracias.');
+    return L.join('\n');
+  }
+
+  function refresh() {
+    const kw = document.getElementById('kids-wrap');
+    if (kw) kw.classList.toggle('open', checkedVal('kids') === 'yes');
+    enforceLimits();
+    totalEl.textContent = money(compute().total);
+    if (cur === steps.length - 1) renderSummary();
+  }
+
+  function paintChrome() {
+    labelEl.textContent = `Paso ${cur + 1} de ${steps.length}  ·  ${steps[cur].dataset.title}`;
+    barEl.style.width = `${((cur + 1) / steps.length) * 100}%`;
+    backBtn.style.visibility = cur === 0 ? 'hidden' : 'visible';
+    const last = cur === steps.length - 1;
+    nextBtn.textContent = last ? 'Enviar por WhatsApp' : 'Siguiente';
+    nextBtn.classList.toggle('whats', last);
+    document.querySelector('.bld-foot')?.classList.toggle('last', last);
+  }
+
+  function enter(step: HTMLElement, dir: number) {
+    if (reduce) return;
+    step.animate(
+      [{ opacity: 0, transform: `translateX(${dir * 44}px)` }, { opacity: 1, transform: 'none' }],
+      { duration: 520, easing: EASE }
+    );
+    const icon = step.querySelector('.bicon');
+    icon?.animate(
+      [{ transform: 'scale(0.55) rotate(-8deg)', opacity: 0 }, { transform: 'scale(1) rotate(0)', opacity: 1 }],
+      { duration: 700, easing: 'cubic-bezier(0.34, 1.56, 0.64, 1)', delay: 80, fill: 'backwards' }
+    );
+    step.querySelectorAll('.tile, .row, .field, .sum-block, .big-stepper').forEach((el, i) => {
+      el.animate(
+        [{ opacity: 0, transform: 'translateY(16px)' }, { opacity: 1, transform: 'none' }],
+        { duration: 520, easing: EASE, delay: 120 + i * 50, fill: 'backwards' }
+      );
+    });
+  }
+
+  function keepInView() {
+    const r = root.getBoundingClientRect();
+    if (r.top < -20) window.scrollTo({ top: window.scrollY + r.top, behavior: reduce ? 'auto' : 'smooth' });
+  }
+
+  async function go(i: number) {
+    if (busy || i === cur) return;
+    i = Math.max(0, Math.min(steps.length - 1, i));
+    const dir = i > cur ? 1 : -1;
+    busy = true;
+    const out = steps[cur];
+    if (!reduce) {
+      await out.animate(
+        [{ opacity: 1, transform: 'none' }, { opacity: 0, transform: `translateX(${-dir * 36}px)` }],
+        { duration: 220, easing: 'ease-in', fill: 'forwards' }
+      ).finished.catch(() => {});
+    }
+    out.hidden = true;
+    out.getAnimations().forEach((a) => a.cancel());
+    cur = i;
+    if (cur === steps.length - 1) renderSummary();
+    steps[cur].hidden = false;
+    paintChrome();
+    keepInView();
+    enter(steps[cur], dir);
+    busy = false;
+  }
+
+  nextBtn.addEventListener('click', () => {
+    if (busy || !validate(cur)) return;
+    if (cur === steps.length - 1) {
+      window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener');
+      return;
+    }
+    go(cur + 1);
+  });
+  backBtn.addEventListener('click', () => go(cur - 1));
+  form.addEventListener('input', refresh);
+  form.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.dataset?.kind === 'item' && t.checked) {
+      const step = t.closest<HTMLElement>('[data-step]')!;
+      if (Number(step.dataset.max) === 1) step.querySelectorAll<HTMLInputElement>('input[data-kind="item"]').forEach((b) => { if (b !== t) b.checked = false; });
+    }
+    refresh();
+  });
+  form.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.target as HTMLElement).tagName !== 'TEXTAREA' && !(e.target as HTMLElement).closest('.cal, .dp-btn')) { e.preventDefault(); nextBtn.click(); }
+  });
+  form.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const g = t.closest<HTMLElement>('[data-guests]');
+    if (g) {
+      const inp = $('guests');
+      inp.value = String(Math.max(1, (Number(inp.value) || 0) + Number(g.dataset.guests)));
+      refresh();
+      return;
+    }
+    const sb = t.closest<HTMLElement>('[data-step-btn]');
+    if (sb) {
+      const wrap = sb.closest<HTMLElement>('[data-kind="addon-unit"]')!;
+      const out = wrap.querySelector('output')!;
+      out.textContent = String(Math.min(Number(wrap.dataset.max), Math.max(0, Number(out.textContent) + Number(sb.dataset.stepBtn))));
+      refresh();
+      return;
+    }
+    const go2 = t.closest<HTMLElement>('[data-goto]');
+    if (go2) go(Number(go2.dataset.goto));
+  });
+
+  paintChrome();
+  refresh();
+</script>

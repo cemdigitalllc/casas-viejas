@@ -1,0 +1,277 @@
+---
+import Base from '../layouts/Base.astro';
+import GoogleG from '../components/GoogleG.astro';
+import { business, faqs } from '../data/config';
+
+const title = 'Casas Viejas | Comida hondureña al horno de barro en San Pedro Sula';
+const description =
+  'Carnes al horno de barro, sopas, mariscos y desayunos típicos en Barrio Los Andes, San Pedro Sula. Abierto todos los días de 7:00 AM a 10:00 PM.';
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Restaurant',
+  name: business.name,
+  servesCuisine: 'Honduran',
+  telephone: '+504' + business.phoneDisplay.replace('-', ''),
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: '10 Calle, 10 Avenida NO, Barrio Los Andes',
+    addressLocality: 'San Pedro Sula',
+    addressCountry: 'HN',
+  },
+  openingHours: 'Mo-Su 07:00-22:00',
+  aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.2', reviewCount: '795' },
+  url: business.facebook,
+};
+
+const reviews = [
+  { n: 'Bessy', img: 'rv-00.jpg', q: 'La mejor atención y la mejor comida mientras visitaba Honduras.' },
+  { n: 'Tracey', img: 'rv-01.jpg', q: 'Un buen desayuno a un precio razonable.' },
+  { n: 'Alexandra', img: 'rv-02.jpg', q: 'Un lugar excelente con comida casera deliciosa. El servicio fue genial y había mucho espacio. Pedimos café y almuerzo, los tacos estuvieron perfectos y la sopa de gallina fue la mejor.' },
+  { n: 'Manuel', img: 'rv-03.jpg', q: 'Excelente atención y la comida se sirvió rápido y caliente.' },
+  { n: 'Porfirio', img: 'rv-04.jpg', q: 'Un lugar súper tranquilo para comer con calma y disfrutar en familia, con áreas recreativas para niños y áreas climatizadas.' },
+  { n: 'Lidia', img: 'rv-05.jpg', q: 'Excelente lugar de comida típica, lo mejor de San Pedro Sula, muy buen ambiente y muy buena atención al cliente, muy buena sopa de gallina.' },
+  { n: 'Mizuki', img: 'rv-06.jpg', q: 'Me encantan los tacos de birria y a mi abuela le gustó la sopa de res.' },
+  { n: 'Chris', img: 'rv-07.jpg', q: 'Excelente si buscas un lugar que representa perfectamente nuestra cocina y una casa del interior del país.' },
+  { n: 'Walter', img: 'rv-08.jpg', q: 'Me encantó el ambiente de casita de pueblo, las muchachas muy amables y la comida muy deliciosa.' },
+  { n: 'Andres', img: 'rv-09.jpg', q: 'La atención es súper especial, los platillos han sido renovados y tienen mucha variedad. Exquisito sabor, súper recomendado.' },
+  { n: 'Yan', img: 'rv-10.jpg', q: 'Muy deliciosa la comida.' },
+  { n: 'Laura', img: 'rv-11.jpg', q: 'El pollo horneado delicioso, el ambiente y la atención, todo 10/10.' },
+  { n: 'Miguel', img: 'rv-12.jpg', q: 'Comida increíble, nada de qué quejarse.' },
+  { n: 'Javier', img: 'rv-14.jpg', q: 'Muy buena comida, las porciones son generosas.' },
+  { n: 'Juan Carlos', img: 'rv-15.jpg', q: 'Buena comida y servicio de calidad.' },
+  { n: 'Carlos', img: 'rv-17.jpg', q: 'Un lugar muy ameno y tradicional para comer y disfrutar en familia.' },
+  { n: 'Daniel', img: 'rv-18.jpg', q: 'Todo estuvo delicioso y el lugar es muy tradicional.' },
+  { n: 'Santos', img: 'rv-19.jpg', q: 'Un lugar muy acogedor, ambiente familiar.' },
+  { n: 'Ram', img: 'rv-20.jpg', q: 'Buena comida, es un lugar acogedor con un ambiente que refleja los hogares hondureños.' },
+  { n: 'Edgardo', img: 'rv-21.jpg', q: '¡La mejor comida típica que he probado en mi vida!' },
+  { n: 'Kevin', img: 'rv-22.jpg', q: 'Siempre se siente como en casa, empezando con unos ricos chilaquiles de pollo y luego una rica sopa de res. Lo frecuento por la excelente atención.' },
+  { n: 'Jamil', img: 'rv-24.jpg', q: 'Pocos lugares en Honduras tienen un 10/10 y Casas Viejas es uno de ellos: la comida, el lugar y el ambiente son magníficos, además del servicio.' },
+];
+
+const dishes = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gallina', 'Pescado frito', 'Camarón al ajillo', 'Ceviche peruano catracho', 'Yuca Casas Viejas', 'Chicharrón El Abuelo', 'Baleadas', 'Desayuno típico', 'Tacos de birria'];
+import { casasViejas, tacoBirria, money } from '../data/menu';
+const all = casasViejas.flatMap((c) => c.items);
+const pick = (n: string) => all.find((i) => i.n === n)!;
+const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gallina', 'Pescado frito', 'Yuca Casas Viejas', 'Típico'].map(pick);
+
+---
+
+<Base title={title} description={description} schema={schema}>
+  <main id="top">
+    <section class="hero" style="padding:0" data-hero>
+      <img src="/images/horno.jpg" alt="Horno de barro encendido en Casas Viejas" fetchpriority="high" data-parallax />
+      <div class="meta"><span>San Pedro Sula, Honduras</span><span>Abierto todos los días, 7:00 a 10:00</span></div>
+      <h1 class="wordmark" aria-label="Casas Viejas">
+        {[...'Casas Viejas'].map((ch, i) => (
+          <span class="ch" aria-hidden="true" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>
+        ))}
+      </h1>
+      <div class="under">
+        <div>
+          <p>Carnes al horno de barro y cenas para celebrar.</p>
+          <a class="g-badge" href={business.mapsUrl} target="_blank" rel="noopener" aria-label="4.2 estrellas, 795 reseñas en Google">
+            <GoogleG size={20} />
+            <span class="stars">★★★★★</span>
+            <b>4.2</b>
+            <span>795 reseñas en Google</span>
+          </a>
+        </div>
+        <div class="cta">
+          <a class="btn solid-gold" href="/navidad">Armar mi cena de Navidad</a>
+          <a class="btn light" href="/menu">Ver el menú</a>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true" data-reveal="fade">
+      <div class="track">
+        {[...dishes, ...dishes, ...dishes, ...dishes].map((d) => <span>{d}</span>)}
+      </div>
+    </div>
+
+    <section id="nosotros" class="bg-cream">
+      <div class="split" data-stagger>
+        <div>
+          <p class="caption">Una casa con historia</p>
+          <h2 class="h">Comer aquí es sentirse en casa.</h2>
+        </div>
+        <div>
+          <p class="lead">
+            Casas Viejas mantiene viva la cocina del interior de Honduras: carnes al horno de barro, sopas con la receta de la abuela, desayunos típicos y un ambiente de hacienda con antigüedades que cuentan su propia historia.
+          </p>
+          <p class="lead">Familias, amigos y empresas celebran aquí desde desayunos hasta cenas de fin de año.</p>
+          <a class="btn solid" href="/menu">Ver el menú</a>
+        </div>
+      </div>
+      <div class="trio" data-stagger>
+        <figure style="margin:0">
+          <div class="photo"><img src="/images/comedor-enredadera.jpg" alt="Comedor con techo cubierto de enredaderas y mesas de madera" loading="lazy" /></div>
+        </figure>
+        <figure style="margin:0">
+          <div class="photo"><img src="/images/maquinas-coser.jpg" alt="Máquinas de coser antiguas junto a sombreros, un cuadro y una bicicleta decorativa" loading="lazy" /></div>
+        </figure>
+        <figure style="margin:0">
+          <div class="photo"><img src="/images/estufa-antigua.jpg" alt="Estufa antigua con campanas de cobre y luces cálidas" loading="lazy" /></div>
+        </figure>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="menu-wrap">
+        <div>
+          <p class="caption" data-reveal>El menú</p>
+          <h2 class="h sm" data-reveal>Platillos para una mesa llena.</h2>
+          <ul class="menu-list" data-stagger>
+            {picks.map((it) => (
+              <li><div><h3>{it.n === 'Típico' ? 'Desayuno típico' : it.n}</h3><p class="clamp2">{it.d}</p></div><span class="mprice">{money(it.p)}</span></li>
+            ))}
+            <li><div><h3>Tacos de birria</h3><p>De nuestro restaurante hermano Taco Birria, en el mismo local. Orden de 3 desde {money(tacoBirria.cards[0].rows[0].p)}.</p></div><span class="tb"><img src="/taco-birria.png" alt="Taco Birria" loading="lazy" /></span></li>
+          </ul>
+          <p style="margin-top:32px" data-reveal><a class="btn solid" href="/menu">Ver menú completo</a></p>
+        </div>
+        <div class="menu-photos" data-stagger>
+          <div class="photo"><img src="/images/mesa-sopa.jpg" alt="Mesa con sopa y plato típico sobre mantel de cuadros" loading="lazy" /></div>
+          <div class="photo"><img src="/images/pescado-frito.jpg" alt="Pescado frito con tajadas, frijoles y curtido" loading="lazy" /></div>
+          <div class="photo"><img src="/images/desayuno-jardin.jpg" alt="Desayuno típico con plátano y frijoles" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="band on-dark" id="navidad">
+      <img src="/images/navidad-fondo.jpg" alt="Mesas de restaurante con luces cálidas y un arbolito navideño" loading="lazy" data-parallax />
+      <div class="inner" data-stagger>
+        <p class="caption">Cenas navideñas 2026</p>
+        <h2 class="h">Celebre la Navidad con nosotros.</h2>
+        <p class="lead">Elija su menú, vea el precio al instante y reserve su fecha por WhatsApp.</p>
+        <p><a class="btn solid-gold" href="/navidad">Armar mi cena</a></p>
+        <ul class="pts">
+          <li>Para grupos desde 4 personas</li>
+          <li>4 platos con postre y refresco refil</li>
+          <li>Sin pagos en línea, confirmamos por WhatsApp</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="museo" class="bg-cream">
+      <div class="museo">
+        <div class="museo-text" data-stagger>
+          <p class="caption">Museo de antigüedades</p>
+          <h2 class="h sm">Cada rincón guarda una historia.</h2>
+          <p class="lead">Planchas antiguas, máquinas de coser, maletas y estufas de otra época decoran el restaurante. Mientras espera su mesa, puede recorrerlas.</p>
+          <a class="btn solid" href="/menu">Ver el menú</a>
+        </div>
+        <div class="mosaic" data-stagger>
+          <div class="photo m1"><img src="/images/pared-antiguedades.jpg" alt="Letrero Casas Viejas con planchas antiguas, sombreros y una estufa de leña" loading="lazy" /></div>
+          <div class="photo m2"><img src="/images/maletas-horno.jpg" alt="Maletas antiguas frente a un horno de barro bajo un árbol" loading="lazy" /></div>
+          <div class="photo m3"><img src="/images/horno-blanco.jpg" alt="Horno de barro blanco entre las mesas del restaurante" loading="lazy" /></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="resenas" class="bg-clay">
+      <div class="rev-top" data-stagger>
+        <div>
+          <p class="caption">Reseñas</p>
+          <h2 class="h sm">Lo que dicen nuestros clientes.</h2>
+        </div>
+        <a class="score" href={business.mapsUrl} target="_blank" rel="noopener" aria-label="Ver reseñas en Google">
+          <GoogleG size={30} />
+          <strong>4.2</strong>
+          <div><div class="stars">★★★★★</div><small>795 reseñas en Google</small></div>
+        </a>
+      </div>
+      <div class="rev-marquee" id="revm" tabindex="0" aria-label="Reseñas de clientes. Pase el cursor o haga clic para pausar." data-reveal="fade">
+        <div class="rev-track">
+          {[0, 1].map((n) =>
+            reviews.map((r) => (
+              <figure class="rcard" aria-hidden={n === 1 ? 'true' : undefined}>
+                <div class="rtop">
+                  <img class="av" src={`/reviews/${r.img}`} alt="" width="48" height="48" loading="lazy" />
+                  <div class="who"><strong>{r.n}</strong><span class="stars">★★★★★</span></div>
+                  <span class="gmini"><GoogleG size={18} /></span>
+                </div>
+                <blockquote>{r.q}</blockquote>
+              </figure>
+            ))
+          )}
+        </div>
+      </div>
+    </section>
+
+    <section id="galeria">
+      <p class="caption" data-reveal>Galería</p>
+      <h2 class="h sm" data-reveal>Así se vive una celebración.</h2>
+      <div class="gal" data-stagger>
+        <div class="photo f"><img src="/images/galeria-comedor.jpg" alt="Comedor de Casas Viejas con plantas, lámpara de mimbre y horno de barro" loading="lazy" /></div>
+        <div class="photo"><img src="/images/evento-pastel.jpg" alt="Pastel de celebración" loading="lazy" /></div>
+        <div class="photo"><img src="/images/evento-farol.jpg" alt="Farol y flores en la mesa" loading="lazy" /></div>
+        <div class="photo"><img src="/images/evento-mesa-larga.jpg" alt="Mesa larga para evento" loading="lazy" /></div>
+        <div class="photo"><img src="/images/desayuno-estufa.jpg" alt="Desayuno servido sobre estufa antigua" loading="lazy" /></div>
+        <div class="photo"><img src="/images/navidad-salon.jpg" alt="Salón preparado para cena" loading="lazy" /></div>
+        <div class="photo"><img src="/images/evento-sillas.jpg" alt="Sillas decoradas para celebración" loading="lazy" /></div>
+        <div class="photo"><img src="/images/evento-salon.jpg" alt="Salón de eventos" loading="lazy" /></div>
+        <div class="photo"><img src="/images/evento-mesa.jpg" alt="Mesa de pastel y flores para un evento" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section id="preguntas" class="bg-cocoa">
+      <p class="caption" data-reveal>Preguntas frecuentes</p>
+      <h2 class="h sm" data-reveal>Lo que más nos preguntan.</h2>
+      <div class="faq" data-reveal="fade" id="faq">
+        {faqs.map((f, i) => (
+          <div class="faq-item">
+            <h3 style="margin:0">
+              <button class="faq-q" type="button" aria-expanded="false" aria-controls={`faq-a-${i}`} id={`faq-q-${i}`}>
+                <span>{f.q}</span><span class="pm" aria-hidden="true"></span>
+              </button>
+            </h3>
+            <div class="faq-a" id={`faq-a-${i}`} role="region" aria-labelledby={`faq-q-${i}`}>
+              <div>
+                <p>{f.a}{f.href && <> <a href={f.href}>{f.cta}</a></>}</p>
+              </div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </section>
+
+    <section class="visit bg-cream" id="visitanos">
+      <div class="split" data-stagger>
+        <div>
+          <img class="logo" src="/logo-color.png" alt="Logo de Casas Viejas" />
+          <p class="caption">Visítenos</p>
+          <h2 class="h sm">Barrio Los Andes, San Pedro Sula.</h2>
+          <dl>
+            <div class="row2"><dt>Dirección</dt><dd>{business.address}</dd></div>
+            <div class="row2"><dt>Horario</dt><dd>{business.hours}</dd></div>
+            <div class="row2"><dt>WhatsApp</dt><dd>{business.phoneDisplay}</dd></div>
+          </dl>
+          <p style="margin-top:32px"><a class="btn solid" href={business.mapsUrl} target="_blank" rel="noopener">Cómo llegar</a></p>
+        </div>
+        <div class="photo"><img src="/images/entrada.jpg" alt="Entrada de Hacienda Casas Viejas con letrero de madera y plantas" loading="lazy" /></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Reviews marquee: hover pauses, click keeps it paused, click elsewhere resumes
+    const rm = document.getElementById('revm');
+    if (rm) {
+      rm.addEventListener('click', (e) => { e.stopPropagation(); rm.classList.add('paused'); });
+      document.addEventListener('click', () => rm.classList.remove('paused'));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') rm.classList.remove('paused'); });
+    }
+
+    // FAQ accordion: smooth open and close, one open at a time
+    const items = [...document.querySelectorAll<HTMLElement>('.faq-item')];
+    items.forEach((item) => {
+      const btn = item.querySelector<HTMLButtonElement>('.faq-q')!;
+      btn.addEventListener('click', () => {
+        const open = item.classList.contains('open');
+        items.forEach((o) => { o.classList.remove('open'); o.querySelector('.faq-q')?.setAttribute('aria-expanded', 'false'); });
+        if (!open) { item.classList.add('open'); btn.setAttribute('aria-expanded', 'true'); }
+      });
+    });
+  </script>
+</Base>

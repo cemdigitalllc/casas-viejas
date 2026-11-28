@@ -1,0 +1,95 @@
+:root { --ease: cubic-bezier(0.2, 0.7, 0.2, 1); }
+
+/* ---------- Intro ---------- */
+body { animation: pageIn 0.7s ease backwards; }
+@keyframes pageIn { from { opacity: 0; } to { opacity: 1; } }
+.nav { animation: navIn 0.9s 0.3s var(--ease) both; }
+@keyframes navIn { from { opacity: 0; transform: translateY(-16px); } to { opacity: 1; transform: none; } }
+
+.hero > img, .page-hero > img { animation: heroZoom 2.8s var(--ease) both; will-change: transform; }
+@keyframes heroZoom { from { scale: 1.2; } to { scale: 1; } }
+@keyframes rise { from { opacity: 0; transform: translateY(26px); } to { opacity: 1; transform: none; } }
+
+.hero .meta { animation: rise 0.9s 0.55s var(--ease) both; }
+.wordmark { overflow: hidden; padding-top: 0.12em; margin-top: -0.12em; padding-bottom: 0.02em; }
+.wordmark .ch { display: inline-block; transform: translateY(110%); animation: chIn 1s var(--ease) both; animation-delay: calc(0.45s + var(--i) * 55ms); }
+@keyframes chIn { to { transform: none; } }
+.hero .under > div:first-child { animation: rise 0.9s 1.2s var(--ease) both; }
+.hero .under .cta { animation: rise 0.9s 1.4s var(--ease) both; }
+
+.page-hero .inner > * { animation: rise 0.9s var(--ease) both; }
+.page-hero .inner > *:nth-child(1) { animation-delay: 0.5s; }
+.page-hero .inner > *:nth-child(2) { animation-delay: 0.65s; }
+.page-hero .inner > *:nth-child(3) { animation-delay: 0.8s; }
+.page-hero .inner > *:nth-child(4) { animation-delay: 0.95s; }
+
+/* ---------- Scroll reveal ---------- */
+html.js [data-reveal] {
+  opacity: 0; transform: translateY(34px);
+  transition: opacity 1s var(--ease), transform 1s var(--ease);
+  transition-delay: var(--d, 0s);
+  will-change: opacity, transform;
+}
+html.js [data-reveal='fade'] { transform: none; }
+html.js [data-reveal='zoom'] { transform: scale(0.93); }
+html.js [data-reveal='left'] { transform: translateX(-48px); }
+html.js [data-reveal='right'] { transform: translateX(48px); }
+html.js [data-reveal].in { opacity: 1; transform: none; }
+
+/* Photos: slow zoom-out as they appear, gentle zoom on hover */
+.photo img { transition: transform 1.2s var(--ease); }
+html.js .photo[data-reveal] img { transform: scale(1.16); transition: transform 1.9s var(--ease); transition-delay: var(--d, 0s); }
+html.js .photo[data-reveal].in img { transform: none; }
+html.js .photo[data-reveal].in:hover img, .photo:hover img { transform: scale(1.05); transition-delay: 0s; transition-duration: 1.2s; }
+
+/* Buttons and links */
+.btn { transition: background 0.4s ease, color 0.4s ease, border-color 0.4s ease, transform 0.35s var(--ease); }
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.f-links a, .nav a.l { transition: color 0.3s ease, opacity 0.3s ease; }
+.f-social a { transition: transform 0.4s var(--ease), opacity 0.3s ease; }
+.f-social a:hover { transform: translateY(-4px) scale(1.12); }
+
+/* Menu rows */
+/* Soft hover: no layout changes (those made the text jitter). Only color and a tiny GPU slide. */
+.menu-list li > div:first-child { transition: transform 0.7s cubic-bezier(0.22, 0.61, 0.36, 1); }
+.menu-list li h3 { transition: color 0.6s ease; }
+.menu-list li:hover > div:first-child { transform: translate3d(5px, 0, 0); }
+.menu-list li:hover h3 { color: var(--brick); }
+
+/* ---------- FAQ accordion ---------- */
+.faq { margin-top: 48px; border-top: 1px solid var(--stone); max-width: 900px; }
+.faq-item { border-bottom: 1px solid var(--stone); }
+.faq-q { display: flex; justify-content: space-between; align-items: center; gap: 24px; width: 100%; padding: 26px 0; background: none; border: 0; color: inherit; text-align: left; cursor: pointer; font: 500 clamp(1.2rem, 2.2vw, 1.55rem)/1.25 var(--serif); letter-spacing: -0.01em; }
+.faq-q:focus-visible { outline: 2px solid var(--saffron); outline-offset: 4px; }
+.faq-q .pm { position: relative; width: 18px; height: 18px; flex: none; }
+.faq-q .pm::before, .faq-q .pm::after { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: currentColor; transform: translateY(-50%); transition: transform 0.55s var(--ease); }
+.faq-q .pm::after { transform: translateY(-50%) rotate(90deg); }
+.faq-item.open .pm::after { transform: translateY(-50%) rotate(0deg); }
+.faq-a { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 0.6s var(--ease), opacity 0.45s ease; }
+.faq-a > div { overflow: hidden; }
+.faq-a p { margin: 0 0 26px; max-width: 62ch; color: var(--espresso); }
+.faq-a a { text-decoration: underline; }
+.faq-item.open .faq-a { grid-template-rows: 1fr; opacity: 1; }
+.bg-cocoa .faq, .bg-cocoa .faq-item { border-color: rgba(216, 203, 184, 0.3); }
+.bg-cocoa .faq-a p { color: #e3d4ba; }
+
+/* Footer social icons: colored, no background */
+.f-social { display: flex; gap: 22px; margin: 26px 0 30px; }
+.f-social a { width: auto; height: auto; border: 0; background: none; border-radius: 0; display: inline-flex; padding: 0; }
+.f-social a:hover { background: none; }
+.f-social svg { width: 32px; height: 32px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .wordmark .ch { transform: none; }
+  html.js [data-reveal] { opacity: 1; transform: none; }
+}
+
+.wordmark { white-space: nowrap; }
+.hero .under > div:first-child { display: block; }
+
+@media (max-width: 600px) { .hero .wordmark { font-size: 10.8vw; } }
+
+/* Once revealed, drop will-change so blend modes (Taco Birria logo) work against the page */
+html.js [data-reveal].in { will-change: auto; }
