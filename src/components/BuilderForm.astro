@@ -18,6 +18,7 @@ const types = [
 <div class="bld" id="bld" data-config={JSON.stringify({
   rules,
   whatsapp: business.whatsapp,
+  webhook: business.leadsWebhook,
   categories: categories.map((c) => ({ id: c.id, title: c.title, max: c.max })),
 })}>
   <div class="bld-top">
@@ -240,6 +241,7 @@ const types = [
       discounts: { minGuests: number; rate: number }[];
     };
     whatsapp: string;
+    webhook?: string;
     categories: { id: string; title: string; max: number }[];
   };
 
@@ -600,10 +602,42 @@ const types = [
     busy = false;
   }
 
+  // Sends a copy of the request to Make (email + Google Sheets). Never blocks WhatsApp.
+  function sendLead(message: string) {
+    if (!cfg.webhook) return;
+    try {
+      const c = compute();
+      const d = new URLSearchParams({
+        fecha_envio: new Date().toLocaleString('es-HN'),
+        nombre: $('name').value.trim(),
+        empresa: $('company').value.trim(),
+        telefono: $('phone').value.trim(),
+        correo: $('email').value.trim(),
+        evento: checkedVal('type'),
+        fecha_evento: formatDate(dateEl.value),
+        hora: fmtTime($('time').value),
+        personas: String(c.guests),
+        ninos: String(c.kids),
+        menu_infantil: c.kidPlate ? 'Sí' : 'No',
+        area: areaTxt(),
+        plato: c.items.filter((i) => i.cat === 'plato').map((i) => i.label).join(', '),
+        postre: c.items.filter((i) => i.cat === 'postre').map((i) => i.label).join(', '),
+        extras: c.extras.map((e) => e.label).join(', '),
+        total_estimado: String(Math.round(c.total)),
+        deposito: String(Math.round(c.total * cfg.rules.depositRate)),
+        notas: $('notes').value.trim(),
+        mensaje: message,
+      });
+      fetch(cfg.webhook, { method: 'POST', mode: 'no-cors', keepalive: true, body: d }).catch(() => {});
+    } catch {}
+  }
+
   nextBtn.addEventListener('click', () => {
     if (busy || !validate(cur)) return;
     if (cur === steps.length - 1) {
-      window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(buildMessage())}`, '_blank', 'noopener');
+      const msg = buildMessage();
+      sendLead(msg);
+      window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
       return;
     }
     go(cur + 1);

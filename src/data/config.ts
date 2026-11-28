@@ -7,6 +7,8 @@ export const business = {
   // Phone listed on the restaurant's Facebook and Instagram. Confirm it is a WhatsApp number.
   whatsapp: '50487997975',
   phoneDisplay: '8799-7975',
+  // Make.com webhook that receives a copy of each Navidad request (email + Google Sheets).
+  leadsWebhook: 'https://hook.us2.make.com/79plfd5901xtzvla6xk2dhybttvbn3vr',
   // Email printed on the restaurant's own menu.
   email: 'comidascasasviejas@yahoo.es',
   address: '10 Calle, 10 Avenida NO, Barrio Los Andes, San Pedro Sula',
