@@ -50,7 +50,7 @@ const reviews = [
 ];
 
 const dishes = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gallina', 'Pescado frito', 'Camarón al ajillo', 'Ceviche peruano catracho', 'Yuca Casas Viejas', 'Chicharrón El Abuelo', 'Baleadas', 'Desayuno típico', 'Tacos de birria'];
-import { casasViejas, tacoBirria, money } from '../data/menu';
+import { casasViejas, tacoBirria, money, slug } from '../data/menu';
 const all = casasViejas.flatMap((c) => c.items);
 const pick = (n: string) => all.find((i) => i.n === n)!;
 const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gallina', 'Pescado frito', 'Yuca Casas Viejas', 'Típico'].map(pick);
@@ -125,9 +125,9 @@ const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gall
           <h2 class="h sm" data-reveal>Platillos para una mesa llena.</h2>
           <ul class="menu-list" data-stagger>
             {picks.map((it) => (
-              <li><div><h3>{it.n === 'Típico' ? 'Desayuno típico' : it.n}</h3><p class="clamp2">{it.d}</p></div><span class="mprice">{money(it.p)}</span></li>
+              <li><a class="mlink" href={`/menu#${slug(it.n)}`}><div><h3>{it.n === 'Típico' ? 'Desayuno típico' : it.n}</h3><p>{it.d}</p></div><span class="mprice">{money(it.p)}</span></a></li>
             ))}
-            <li><div><h3>Tacos de birria</h3><p>De nuestro restaurante hermano Taco Birria, en el mismo local. Orden de 3 desde {money(tacoBirria.cards[0].rows[0].p)}.</p></div><span class="tb"><img src="/taco-birria.png" alt="Taco Birria" loading="lazy" /></span></li>
+            <li><a class="mlink" href="/menu#birria"><div><h3>Tacos de birria</h3><p>De nuestro restaurante hermano Taco Birria, en el mismo local. Orden de 3 desde {money(tacoBirria.cards[0].rows[0].p)}.</p></div><span class="tb"><img src="/taco-birria.png" alt="Taco Birria" loading="lazy" /></span></a></li>
           </ul>
           <p style="margin-top:32px" data-reveal><a class="btn solid" href="/menu">Ver menú completo</a></p>
         </div>

@@ -20,11 +20,11 @@ export const casasViejas: Section[] = [
     alt: 'Desayuno típico con plátano, frijoles y huevo',
     items: [
       { n: 'Jornalero', d: 'Huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 170 },
-      { n: 'Típico', d: 'Chorizo, huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 199.99 },
-      { n: 'Catracho', d: 'Chicharrón de carne, huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 229.99 },
-      { n: 'Casas Viejas', d: 'Carne a la plancha, huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 319.99 },
+      { n: 'Típico', d: 'Chorizo, huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 220 },
+      { n: 'Catracho', d: 'Chicharrón de carne, huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 240 },
+      { n: 'Casas Viejas', d: 'Carne a la plancha, huevo, frijoles fritos, cuajada, mantequilla, tajadas de plátano maduro, aguacate y tortillas.', p: 340 },
       { n: 'Croissant', d: 'Servido sobre pan ciabatta, queso mozzarella fundido, jamón y huevo.', p: 179.99 },
-      { n: 'Emparedado pulled pork', d: 'Servido sobre pan ciabatta, queso mozzarella fundido, suculenta carne pulled pork con papas fritas.', p: 214.99 },
+      { n: 'Emparedado pulled pork', d: 'Servido sobre pan ciabatta, queso mozzarella fundido, suculenta carne pulled pork con papas fritas.', p: 215 },
       { n: 'Panqueques (2)', d: 'Acompañado de margarina y miel.', p: 159.99 },
       { n: 'Baleadas El Jornalero (2)', d: 'Dos baleadas con frijoles, queso, mantequilla y huevo picado.', p: 89.99 },
       { n: 'Baleadas Casas Viejas (2)', d: 'Dos baleadas con frijoles, queso, mantequilla, huevo con chorizo y aguacate.', p: 124.99 },
@@ -50,13 +50,13 @@ export const casasViejas: Section[] = [
     alt: 'Plato típico con carne al horno, plátano y frijoles',
     items: [
       { n: 'Yuca Casas Viejas', d: 'Yuca, chicharrón de carne, repollo, chimol, salsa de la casa y encurtido.', p: 240 },
-      { n: 'Carne a la plancha', d: '8 oz. de carne de res a la plancha, huevo, frijoles fritos, cuajada, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 349 },
-      { n: 'Pollo horneado', d: 'Un cuarto de nuestro tradicional pollo horneado en horno de barro, acompañado de frijoles fritos, cuajada, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 250 },
+      { n: 'Carne a la plancha', d: '8 oz. de carne de res a la plancha, frijoles fritos, cuajada, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 350 },
+      { n: 'Pollo horneado', d: 'Un cuarto de nuestro tradicional pollo horneado en horno de barro, acompañado de frijoles fritos, cuajada, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 280 },
       { n: 'Deditos de pollo', d: 'Crujientes deditos de pollo empanizados, acompañados de papas fritas.', p: 250 },
       { n: 'Pollo chuco', d: 'Nuestro tradicional cuarto de pollo horneado en horno de barro, acompañado de tajadas de guineo verde, ensalada de repollo, chimol y encurtido.', p: 250 },
-      { n: 'Pierna de cerdo', d: '8 oz. de nuestra tradicional pierna de cerdo horneada en horno de barro, acompañada de frijoles fritos, cuajada, aguacate, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 299 },
+      { n: 'Pierna de cerdo', d: '8 oz. de nuestra tradicional pierna de cerdo horneada en horno de barro, acompañada de frijoles fritos, cuajada, aguacate, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 300 },
       { n: 'Pulled pork', d: 'Carne de cerdo desmenuzada, horneada en horno de barro a temperatura baja, con aderezo guajillo y salsa de tamarindo, acompañada con tajadas de plátano verde.', p: 225 },
-      { n: 'Chicharrón El Abuelo', d: '8 oz. de chicharrón de carne, acompañado de frijoles fritos, cuajada, aguacate, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 299 },
+      { n: 'Chicharrón El Abuelo', d: '8 oz. de chicharrón de carne, acompañado de frijoles fritos, cuajada, aguacate, tajadas de plátano verde, chimol, encurtido y tortillas.', p: 300 },
       { n: 'Ceviche de panceta', d: 'Panceta frita, acompañada de salsa catracha, servido sobre una cama de guacamole y tajadas de plátano verde.', p: 280 },
       { n: 'Enchilada con panceta', d: 'Tortilla de maíz frita, guacamole, panceta, tomate y salsa de la casa.', p: 240 },
       { n: 'Hamburguesa El Abuelo', d: 'Carne de 8 oz, 3 quesos fundidos, tomate, lechuga, cebolla caramelizada y papas fritas.', p: 280 },
@@ -138,4 +138,5 @@ export const tacoBirria = {
   },
 };
 
+export const slug = (n: string) => n.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 export const money = (n: number) => `L ${n.toFixed(2)}`;

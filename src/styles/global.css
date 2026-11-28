@@ -153,7 +153,7 @@ section { padding: clamp(72px, 10vw, 150px) var(--pad); }
 /* Menu */
 .menu-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(32px, 6vw, 96px); }
 .menu-list { list-style: none; margin: 32px 0 0; padding: 0; border-top: 1px solid var(--stone); }
-.menu-list li { display: flex; justify-content: space-between; gap: 24px; padding: 20px 0; border-bottom: 1px solid var(--stone); }
+.menu-list li { display: flex; padding: 20px 0; border-bottom: 1px solid var(--stone); }
 .menu-list h3 { font-family: var(--serif); font-size: 28px; line-height: 1; text-transform: uppercase; letter-spacing: -0.02em; }
 .menu-list p { margin: 6px 0 0; color: var(--espresso); font-size: 14px; }
 .menu-list .tag { font-size: 12px; text-transform: uppercase; color: var(--walnut); white-space: nowrap; padding-top: 4px; }
@@ -544,7 +544,7 @@ summary { text-transform: none; letter-spacing: -0.01em; font-size: 24px; line-h
 
 /* Home menu: real prices */
 .menu-list .mprice { font-family: var(--serif); font-size: 1.25rem; color: var(--brick); white-space: nowrap; padding-top: 2px; }
-.menu-list .clamp2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.menu-list .mlink { display: flex; justify-content: space-between; gap: 24px; width: 100%; color: inherit; text-decoration: none; }
 
 /* Every button is solid. Pairs on dark backgrounds are gold + cream, never solid + outline. */
 .btn.light { background: var(--cream); border-color: var(--cream); color: var(--roast); }

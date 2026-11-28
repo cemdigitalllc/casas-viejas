@@ -3,7 +3,7 @@ import '../styles/builder.css';
 import '../styles/menu-page.css';
 import Base from '../layouts/Base.astro';
 import { business } from '../data/config';
-import { casasViejas, bebidas, tacoBirria, money } from '../data/menu';
+import { casasViejas, bebidas, tacoBirria, money, slug } from '../data/menu';
 
 const title = 'Menú | Casas Viejas, San Pedro Sula';
 const description =
@@ -47,7 +47,7 @@ const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('H
           </header>
           <ul class="dishes">
             {c.items.map((it) => (
-              <li>
+              <li id={slug(it.n)}>
                 <div class="dh"><h3>{it.n}</h3><span class="dots" aria-hidden="true"></span><span class="pr">{money(it.p)}</span></div>
                 {it.d && <p>{it.d}</p>}
               </li>
