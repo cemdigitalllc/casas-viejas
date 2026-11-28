@@ -51,12 +51,12 @@ const types = [
       </div>
     </section>
 
-    <!-- Date and service -->
-    <section class="bstep" data-step data-title="Fecha y servicio" hidden>
+    <!-- Date and time -->
+    <section class="bstep" data-step data-title="Fecha y hora" hidden>
       <div class="bicon"><Icon name="calendar-check" size={44} /></div>
-      <h2>¿Cuándo y dónde?</h2>
+      <h2>¿Cuándo es el evento?</h2>
       <p class="sub">Su evento incluye {rules.includedHours} horas. Cerrado el 24, 25 y 31 de diciembre y el 1 de enero.</p>
-      <div class="fields dt" style="margin-bottom:18px">
+      <div class="fields dt">
         <div class="field">
           <label for="date-btn">Fecha del evento</label>
           <input id="date" name="date" type="hidden" />
@@ -77,8 +77,14 @@ const types = [
           <div class="cal tcal" id="tcal" role="dialog" aria-label="Elegir hora"></div>
         </div>
       </div>
+    </section>
+
+    <!-- Area -->
+    <section class="bstep" data-step data-title="Área" hidden>
+      <div class="bicon"><Icon name="tree" size={44} /></div>
+      <h2>¿Dónde prefiere sentarse?</h2>
+      <p class="sub">Elija el tipo de área para su evento.</p>
       <div id="area-wrap">
-        <p class="hint-line" style="margin-bottom:12px">¿Dónde prefiere sentarse?</p>
         <div class="tiles c2" role="radiogroup" aria-label="Área del restaurante" style="margin-bottom:0">
           {areas.map((t, i) => (
             <label class="tile">
@@ -213,7 +219,7 @@ const types = [
     <!-- Summary -->
     <section class="bstep" data-step data-title="Resumen" hidden>
       <div class="bicon"><Icon name="receipt" size={44} /></div>
-      <h2>Su estimado</h2>
+      <h2>Su presupuesto</h2>
       <p class="sub">Revise todo. Al enviar, se abre WhatsApp con el mensaje listo.</p>
       <div id="sum-body" data-summary-body></div>
       <div class="pay-box">
@@ -226,14 +232,15 @@ const types = [
           <div><dt>A nombre de</dt><dd>{business.bank.accountName}</dd></div>
         </dl>
       </div>
-      <p class="fine" style="text-align:left;max-width:640px;margin:16px auto 0">Es un estimado. Para reservar se requiere el 50% del precio total. Confirmamos precio final y disponibilidad por WhatsApp. No se hace ningún cobro en línea.</p>
+      <p class="fine" style="text-align:left;max-width:640px;margin:16px auto 0">Es un presupuesto. Para reservar se requiere el 50% del precio total. Confirmamos precio final y disponibilidad por WhatsApp. No se hace ningún cobro en línea.</p>
     </section>
   </form>
 
   <div class="bld-foot">
     <div class="foot-total">
-      <small>Estimado total</small>
+      <small>Presupuesto total</small>
       <strong id="bld-total">{fmt(0)}</strong>
+      <em class="tax-hint">Precios sin {rules.taxLabel} ni {rules.serviceLabel.toLowerCase()}. Se suman al final.</em>
     </div>
     <div class="foot-actions">
       <button type="button" class="link-btn" id="bld-back">Atrás</button>
@@ -465,7 +472,7 @@ const types = [
     h += `<div class="sum-row"><span>Subtotal</span><span>${money(c.subtotal)}</span></div>`;
     if (cfg.rules.showService) h += `<div class="sum-row"><span>${cfg.rules.serviceLabel}</span><span>${money(c.service)}</span></div>`;
     if (cfg.rules.showTax) h += `<div class="sum-row"><span>${cfg.rules.taxLabel}</span><span>${money(c.tax)}</span></div>`;
-    h += `<div class="sum-total"><span>Total estimado</span><strong>${money(c.total)}</strong></div>`;
+    h += `<div class="sum-total"><span>Total del presupuesto</span><strong>${money(c.total)}</strong></div>`;
     h += `<div class="sum-row strong"><span>Para reservar (${Math.round(cfg.rules.depositRate * 100)}% del total)</span><span>${money(c.total * cfg.rules.depositRate)}</span></div>`;
     if (c.guests > 0 && c.items.length) h += `<div class="sum-pp">${money(c.total / c.guests)} por persona</div>`;
     h += '</div>';
@@ -539,7 +546,7 @@ const types = [
     L.push(`Subtotal: ${money(c.subtotal)}`);
     if (cfg.rules.showService) L.push(`${cfg.rules.serviceLabel}: ${money(c.service)}`);
     if (cfg.rules.showTax) L.push(`${cfg.rules.taxLabel}: ${money(c.tax)}`);
-    L.push(`Presupuesto estimado: ${money(c.total)}`);
+    L.push(`Presupuesto total: ${money(c.total)}`);
     L.push(`Para reservar (${Math.round(cfg.rules.depositRate * 100)}%): ${money(c.total * cfg.rules.depositRate)}`);
     const notes = $('notes').value.trim();
     if (notes) L.push('', `Notas: ${notes}`);

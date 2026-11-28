@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import GoogleG from '../components/GoogleG.astro';
 import { business, faqs } from '../data/config';
 
-const title = 'Casas Viejas | Comida hondureña al horno de barro en San Pedro Sula';
+const title = 'Casas Viejas | El mejor restaurante típico de San Pedro Sula, Honduras';
 const description =
   'Carnes al horno de barro, sopas, mariscos y desayunos típicos en Barrio Los Andes, San Pedro Sula. Abierto todos los días de 7:00 AM a 10:00 PM.';
 
@@ -62,10 +62,11 @@ const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gall
     <section class="hero" style="padding:0" data-hero>
       <img src="/images/horno.jpg" alt="Horno de barro encendido en Casas Viejas" fetchpriority="high" data-parallax />
       <div class="meta"><span>San Pedro Sula, Honduras</span><span>Abierto todos los días, 7:00 AM a 10:00 PM</span></div>
-      <h1 class="wordmark" aria-label="Casas Viejas">
+      <h1 class="wordmark" aria-label="Casas Viejas, el mejor restaurante típico de San Pedro Sula, Honduras">
         {[...'Casas Viejas'].map((ch, i) => (
           <span class="ch" aria-hidden="true" style={`--i:${i}`}>{ch === ' ' ? '\u00a0' : ch}</span>
         ))}
+        <span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap">: el mejor restaurante típico de San Pedro Sula, Honduras</span>
       </h1>
       <div class="under">
         <div>
@@ -156,9 +157,9 @@ const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gall
     <section id="museo" class="bg-cream">
       <div class="museo">
         <div class="museo-text" data-stagger>
-          <p class="caption">Museo de antigüedades</p>
+          <p class="caption">Antigüedades</p>
           <h2 class="h sm">Cada rincón guarda una historia.</h2>
-          <p class="lead">Planchas antiguas, máquinas de coser, maletas y estufas de otra época decoran el restaurante. Mientras espera su mesa, puede recorrerlas.</p>
+          <p class="lead">Planchas antiguas, máquinas de coser, maletas y estufas de otra época decoran el restaurante.</p>
           <a class="btn solid" href="/menu">Ver el menú</a>
         </div>
         <div class="mosaic" data-stagger>
