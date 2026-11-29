@@ -27,6 +27,7 @@ const types = [
   </div>
 
   <form class="bld-stage" id="bld-form" novalidate onsubmit="return false">
+    <input type="text" id="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0" />
     <!-- Event -->
     <section class="bstep" data-step data-title="Su evento">
       <div class="bicon"><Icon name="confetti" size={44} /></div>
@@ -196,8 +197,9 @@ const types = [
           <div class="err" data-err="name"></div>
         </div>
         <div class="field">
-          <label for="company">Empresa (opcional)</label>
+          <label for="company">Empresa (solo para cenas de empresa)</label>
           <input id="company" name="company" type="text" placeholder="Nombre de la empresa" />
+          <div class="err" data-err="company"></div>
         </div>
         <div class="field">
           <label for="phone">Teléfono o WhatsApp</label>
@@ -488,11 +490,13 @@ const types = [
     const c = compute();
     if (i === 0) {
       setErr('guests', '');
+      if (!checkedVal('type')) return false;
       if (c.guests < cfg.rules.minGuests) { setErr('guests', `El mínimo es de ${cfg.rules.minGuests} personas`); return false; }
       if (c.guests > cfg.rules.maxGuests) { setErr('guests', `Para más de ${cfg.rules.maxGuests} personas, escríbanos directamente`); return false; }
     }
     if (i === 1) {
       setErr('date', '');
+      if (!checkedVal('area') || !$('time').value) return false;
       if (!dateEl.value) { setErr('date', 'Elija una fecha'); return false; }
       if (cfg.rules.closedDays.includes(dateEl.value.slice(5))) { setErr('date', 'Estamos cerrados el 24, 25 y 31 de diciembre y el 1 de enero'); return false; }
       if (dateEl.value < dateEl.min) { setErr('date', 'Elija una fecha a partir de mañana'); return false; }
@@ -510,9 +514,10 @@ const types = [
       if (!step.querySelector('input[data-kind="item"]:checked')) { setErr(step.dataset.cat!, 'Elija al menos una opción'); return false; }
     }
     if (i === steps.length - 2) {
-      setErr('name', ''); setErr('phone', ''); setErr('email', '');
+      setErr('name', ''); setErr('phone', ''); setErr('email', ''); setErr('company', '');
       let ok = true;
-      if (!$('name').value.trim()) { setErr('name', 'Escriba su nombre'); ok = false; }
+      if ($('name').value.trim().length < 3) { setErr('name', 'Escriba su nombre'); ok = false; }
+      if (checkedVal('type') === 'Cena de empresa' && $('company').value.trim().length < 2) { setErr('company', 'Escriba el nombre de la empresa'); ok = false; }
       if ($('phone').value.replace(/\D/g, '').length < 8) { setErr('phone', 'Escriba un teléfono válido'); ok = false; }
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test($('email').value.trim())) { setErr('email', 'Escriba un correo válido'); ok = false; }
       if (!ok) return false;
@@ -652,6 +657,12 @@ const types = [
   nextBtn.addEventListener('click', () => {
     if (busy || !validate(cur)) return;
     if (cur === steps.length - 1) {
+      // Honeypot: real visitors never fill this hidden field
+      if ($('hp').value) return;
+      // Re-check every step before sending, so nothing can be skipped
+      for (let k = 0; k < steps.length - 1; k++) {
+        if (!validate(k)) { go(k); return; }
+      }
       const msg = buildMessage();
       sendLead(msg);
       window.open(`https://wa.me/${cfg.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
