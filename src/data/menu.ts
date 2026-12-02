@@ -128,7 +128,7 @@ export const tacoBirria = {
     { id: 'nachos', title: 'Nachos', d: 'Acompañados de mozzarella, carne de su elección, cebolla, cilantro, ensalada de rábano, salsa birria, guacamole y aderezo de la casa.', rows: std(220, 230) },
     { id: 'chilaquiles', title: 'Chilaquiles', d: 'Acompañados de mozzarella, carne de su elección, cebolla, cilantro, ensalada de rábano, salsa ranchera, frijoles, mantequilla y aderezo de la casa.', rows: std(230, 250) },
   ] as ProteinCard[],
-  especial: { n: 'Tacos al pastor', d: 'Acompañados de chimol, cilantro, cebolla y encurtido.', p: 180 } as Item,
+  especial: { n: 'Tacos al pastor', d: 'Acompañados de chimol, cilantro, cebolla y encurtido.', p: 230 } as Item,
   info: {
     name: 'Taco Birria, Los Andes',
     address: 'Los Andes, 10 calle, 10 ave',
