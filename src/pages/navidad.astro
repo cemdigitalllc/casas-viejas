@@ -3,9 +3,12 @@ import '../styles/builder.css';
 import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import BuilderForm from '../components/BuilderForm.astro';
-import { rules } from '../data/config';
+import Reviews from '../components/Reviews.astro';
+import { rules, categories } from '../data/config';
 
 const title = 'Arme su cena de Navidad | Casas Viejas, San Pedro Sula';
+const plates = categories.find((c) => c.id === 'plato')!.options;
+const desserts = categories.find((c) => c.id === 'postre')!.options;
 const description =
   'Elija su plato, vea el costo al instante y reserve su cena de Navidad en Casas Viejas, San Pedro Sula.';
 ---
@@ -17,11 +20,39 @@ const description =
       <div class="inner">
         <p class="caption">Cenas navideñas 2026</p>
         <h1>Arme su cena de Navidad.</h1>
-        <p class="lead">Elija su menú paso a paso, vea el costo al instante y envíenos su presupuesto por WhatsApp. Para grupos desde {rules.minGuests} personas.</p>
+        <p class="lead">Elija su menú paso a paso, vea el costo al instante y envíenos su presupuesto por WhatsApp. Para grupos desde {rules.minGuests} personas. Conozca nuestros <a href="/salones">salones para eventos</a>.</p>
         <div class="cta">
           <a class="btn solid-gold" href="#armar">Empezar ahora</a>
           <a class="btn light" href="#como">Cómo funciona</a>
         </div>
+      </div>
+    </section>
+
+    <Reviews />
+
+    <section class="nmenu" id="menu-navidad">
+      <p class="caption" data-reveal>Menú navideño</p>
+      <h2 class="h sm" data-reveal>Cuatro platos y un postre a su elección.</h2>
+      <div class="nm-grid">
+        <div class="nm-plates" data-stagger>
+          {plates.map((o) => (
+            <div class="nm-row">
+              <div>
+                <h3>{o.label}</h3>
+                {o.desc && <p>{o.desc}</p>}
+              </div>
+              <div class="nm-price">L {o.price} <small>p/p</small></div>
+            </div>
+          ))}
+        </div>
+        <aside class="nm-dess" data-reveal>
+          <p class="caption">Postre a elegir</p>
+          <ul>
+            {desserts.map((o) => <li>{o.label}</li>)}
+          </ul>
+          <p class="nm-note">El postre va incluido en el plato. Precio por adulto, más {rules.taxLabel} y {rules.serviceLabel.toLowerCase()}.</p>
+          <p style="margin-top:24px"><a class="btn solid" href="#armar">Armar mi cena</a></p>
+        </aside>
       </div>
     </section>
 

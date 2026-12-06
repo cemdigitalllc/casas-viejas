@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import GoogleG from '../components/GoogleG.astro';
+import Reviews from '../components/Reviews.astro';
 import { business, faqs } from '../data/config';
 
 const title = 'Casas Viejas | El mejor restaurante típico de San Pedro Sula, Honduras';
@@ -24,30 +25,6 @@ const schema = {
   url: business.facebook,
 };
 
-const reviews = [
-  { n: 'Bessy', img: 'rv-00.jpg', q: 'La mejor atención y la mejor comida mientras visitaba Honduras.' },
-  { n: 'Tracey', img: 'rv-01.jpg', q: 'Un buen desayuno a un precio razonable.' },
-  { n: 'Alexandra', img: 'rv-02.jpg', q: 'Un lugar excelente con comida casera deliciosa. El servicio fue genial y había mucho espacio. Pedimos café y almuerzo, los tacos estuvieron perfectos y la sopa de gallina fue la mejor.' },
-  { n: 'Manuel', img: 'rv-03.jpg', q: 'Excelente atención y la comida se sirvió rápido y caliente.' },
-  { n: 'Porfirio', img: 'rv-04.jpg', q: 'Un lugar súper tranquilo para comer con calma y disfrutar en familia, con áreas recreativas para niños y áreas climatizadas.' },
-  { n: 'Lidia', img: 'rv-05.jpg', q: 'Excelente lugar de comida típica, lo mejor de San Pedro Sula, muy buen ambiente y muy buena atención al cliente, muy buena sopa de gallina.' },
-  { n: 'Mizuki', img: 'rv-06.jpg', q: 'Me encantan los tacos de birria y a mi abuela le gustó la sopa de res.' },
-  { n: 'Chris', img: 'rv-07.jpg', q: 'Excelente si buscas un lugar que representa perfectamente nuestra cocina y una casa del interior del país.' },
-  { n: 'Walter', img: 'rv-08.jpg', q: 'Me encantó el ambiente de casita de pueblo, las muchachas muy amables y la comida muy deliciosa.' },
-  { n: 'Andres', img: 'rv-09.jpg', q: 'La atención es súper especial, los platillos han sido renovados y tienen mucha variedad. Exquisito sabor, súper recomendado.' },
-  { n: 'Yan', img: 'rv-10.jpg', q: 'Muy deliciosa la comida.' },
-  { n: 'Laura', img: 'rv-11.jpg', q: 'El pollo horneado delicioso, el ambiente y la atención, todo 10/10.' },
-  { n: 'Miguel', img: 'rv-12.jpg', q: 'Comida increíble, nada de qué quejarse.' },
-  { n: 'Javier', img: 'rv-14.jpg', q: 'Muy buena comida, las porciones son generosas.' },
-  { n: 'Juan Carlos', img: 'rv-15.jpg', q: 'Buena comida y servicio de calidad.' },
-  { n: 'Carlos', img: 'rv-17.jpg', q: 'Un lugar muy ameno y tradicional para comer y disfrutar en familia.' },
-  { n: 'Daniel', img: 'rv-18.jpg', q: 'Todo estuvo delicioso y el lugar es muy tradicional.' },
-  { n: 'Santos', img: 'rv-19.jpg', q: 'Un lugar muy acogedor, ambiente familiar.' },
-  { n: 'Ram', img: 'rv-20.jpg', q: 'Buena comida, es un lugar acogedor con un ambiente que refleja los hogares hondureños.' },
-  { n: 'Edgardo', img: 'rv-21.jpg', q: '¡La mejor comida típica que he probado en mi vida!' },
-  { n: 'Kevin', img: 'rv-22.jpg', q: 'Siempre se siente como en casa, empezando con unos ricos chilaquiles de pollo y luego una rica sopa de res. Lo frecuento por la excelente atención.' },
-  { n: 'Jamil', img: 'rv-24.jpg', q: 'Pocos lugares en Honduras tienen un 10/10 y Casas Viejas es uno de ellos: la comida, el lugar y el ambiente son magníficos, además del servicio.' },
-];
 
 const dishes = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gallina', 'Pescado frito', 'Camarón al ajillo', 'Ceviche peruano catracho', 'Yuca Casas Viejas', 'Chicharrón El Abuelo', 'Baleadas', 'Desayuno típico', 'Tacos de birria'];
 import { casasViejas, tacoBirria, money, slug } from '../data/menu';
@@ -170,39 +147,12 @@ const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gall
       </div>
     </section>
 
-    <section id="resenas" class="bg-clay">
-      <div class="rev-top" data-stagger>
-        <div>
-          <p class="caption">Reseñas</p>
-          <h2 class="h sm">Lo que dicen nuestros clientes.</h2>
-        </div>
-        <a class="score" href={business.mapsUrl} target="_blank" rel="noopener" aria-label="Ver reseñas en Google">
-          <GoogleG size={30} />
-          <strong>4.2</strong>
-          <div><div class="stars">★★★★★</div><small>795 reseñas en Google</small></div>
-        </a>
-      </div>
-      <div class="rev-marquee" id="revm" tabindex="0" aria-label="Reseñas de clientes. Pase el cursor o haga clic para pausar." data-reveal="fade">
-        <div class="rev-track">
-          {[0, 1].map((n) =>
-            reviews.map((r) => (
-              <figure class="rcard" aria-hidden={n === 1 ? 'true' : undefined}>
-                <div class="rtop">
-                  <img class="av" src={`/reviews/${r.img}`} alt="" width="48" height="48" loading="lazy" />
-                  <div class="who"><strong>{r.n}</strong><span class="stars">★★★★★</span></div>
-                  <span class="gmini"><GoogleG size={18} /></span>
-                </div>
-                <blockquote>{r.q}</blockquote>
-              </figure>
-            ))
-          )}
-        </div>
-      </div>
-    </section>
+    <Reviews />
 
     <section id="galeria">
       <p class="caption" data-reveal>Galería</p>
       <h2 class="h sm" data-reveal>Así se vive una celebración.</h2>
+      <p data-reveal style="margin-top:16px;max-width:60ch">Seis áreas para su evento en Barrio Los Andes. <a href="/salones" style="color:var(--brick);text-decoration:underline;text-underline-offset:3px">Vea nuestros salones para eventos en San Pedro Sula</a>.</p>
       <div class="gal" data-stagger>
         <div class="photo f"><img src="/images/galeria-comedor.jpg" alt="Comedor de Casas Viejas con plantas, lámpara de mimbre y horno de barro" loading="lazy" /></div>
         <div class="photo"><img src="/images/evento-pastel.jpg" alt="Pastel de celebración" loading="lazy" /></div>
@@ -256,14 +206,6 @@ const picks = ['Pollo horneado', 'Pierna de cerdo', 'Pulled pork', 'Sopa de gall
   </main>
 
   <script>
-    // Reviews marquee: hover pauses, click keeps it paused, click elsewhere resumes
-    const rm = document.getElementById('revm');
-    if (rm) {
-      rm.addEventListener('click', (e) => { e.stopPropagation(); rm.classList.add('paused'); });
-      document.addEventListener('click', () => rm.classList.remove('paused'));
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') rm.classList.remove('paused'); });
-    }
-
     // FAQ accordion: smooth open and close, one open at a time
     const items = [...document.querySelectorAll<HTMLElement>('.faq-item')];
     items.forEach((item) => {

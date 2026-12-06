@@ -3,11 +3,70 @@ import '../styles/builder.css';
 import '../styles/menu-page.css';
 import '../styles/salones.css';
 import Base from '../layouts/Base.astro';
-import { business } from '../data/config';
+import { business, rules } from '../data/config';
 import { climatizadas, aireLibre } from '../data/salones';
 
-const title = 'Salones y áreas | Casas Viejas, San Pedro Sula';
-const description = 'Cuatro áreas climatizadas y dos al aire libre en Casas Viejas, Barrio Los Andes, San Pedro Sula.';
+const title = 'Salones para eventos en San Pedro Sula | Casas Viejas';
+const description = `Salones para eventos y celebraciones en San Pedro Sula: 4 áreas climatizadas y 2 de ambiente natural, para grupos de ${rules.minGuests} a ${rules.maxGuests} personas. Barrio Los Andes. Reserve por WhatsApp.`;
+
+const faqs = [
+  {
+    q: '¿Qué salones tienen para eventos en San Pedro Sula?',
+    a: 'Tenemos seis áreas: cuatro climatizadas (Principal Casas Viejas, El Abuelo, La Abuela y Las Acacias) y dos de ambiente natural (Las Hamacas y El Corredor).',
+  },
+  {
+    q: '¿Para cuántas personas son los salones?',
+    a: `Atendemos grupos de ${rules.minGuests} a ${rules.maxGuests} personas. Escríbanos la fecha y el número de invitados para recomendarle el área.`,
+  },
+  {
+    q: '¿Dónde están ubicados los salones?',
+    a: `En Casas Viejas, ${business.address}.`,
+  },
+  {
+    q: '¿Cómo reservo un salón?',
+    a: `Escríbanos por WhatsApp al ${business.phoneDisplay} con la fecha, la hora y cuántas personas serán. Le confirmamos la disponibilidad.`,
+  },
+  {
+    q: '¿Puedo hacer mi cena de Navidad en un salón?',
+    a: 'Sí. En la página de la cena de Navidad arma su menú, ve el costo al instante y elige entre área climatizada o ambiente natural.',
+  },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Restaurant',
+      '@id': 'https://casasviejashn.com/#restaurante',
+      name: business.name,
+      url: 'https://casasviejashn.com/',
+      telephone: '+504' + business.phoneDisplay.replace('-', ''),
+      address: {
+        '@type': 'PostalAddress',
+        streetAddress: '10 Calle, 10 Avenida NO, Barrio Los Andes',
+        addressLocality: 'San Pedro Sula',
+        addressCountry: 'HN',
+      },
+      openingHours: 'Mo-Su 07:00-22:00',
+    },
+    {
+      '@type': 'WebPage',
+      '@id': 'https://casasviejashn.com/salones/#pagina',
+      url: 'https://casasviejashn.com/salones/',
+      name: title,
+      description,
+      about: { '@id': 'https://casasviejashn.com/#restaurante' },
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    },
+  ],
+};
 const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('Hola Casas Viejas, quisiera información sobre los salones.')}`;
 
 const groups = [
@@ -16,19 +75,28 @@ const groups = [
 ];
 ---
 
-<Base title={title} description={description} ogImage="/images/salones/principal/02.webp">
+<Base title={title} description={description} ogImage="/images/salones/principal/02.webp" schema={schema} canonical="/salones/">
   <main>
     <section class="page-hero on-dark" data-hero>
       <img src="/images/salones/las-hamacas/01.webp" alt="Área Las Hamacas con techo cubierto de plantas" style="object-position:50% 40%" data-parallax />
       <div class="inner">
         <p class="caption">Nuestros espacios</p>
-        <h1>Salones y áreas.</h1>
-        <p class="lead one-line">Cuatro áreas climatizadas y dos al aire libre.</p>
+        <h1>Salones para eventos en San Pedro Sula.</h1>
+        <p class="lead">Cuatro áreas climatizadas y dos de ambiente natural para sus celebraciones, en Barrio Los Andes.</p>
         <div class="cta">
           <a class="btn solid-gold" href={reserve} target="_blank" rel="noopener">Escribir por WhatsApp</a>
           <a class="btn light" href="/navidad">Cena de Navidad</a>
         </div>
       </div>
+    </section>
+
+    <section class="sal-intro">
+      <h2 class="h sm">Un lugar con historia para sus celebraciones.</h2>
+      <p>
+        En Casas Viejas, en Barrio Los Andes, San Pedro Sula, tenemos seis áreas para recibir su evento: cuatro climatizadas y dos de ambiente natural.
+        Atendemos grupos de {rules.minGuests} a {rules.maxGuests} personas. Mire las fotos de cada salón y escríbanos por WhatsApp con la fecha y el número de invitados.
+        Si busca algo especial para diciembre, también puede <a href="/navidad">armar su cena de Navidad</a> o ver nuestro <a href="/menu">menú de comida típica hondureña</a>.
+      </p>
     </section>
 
     {groups.map((g) => (
@@ -53,6 +121,18 @@ const groups = [
         ))}
       </section>
     ))}
+
+    <section class="sal-faq">
+      <h2 class="h sm">Preguntas sobre nuestros salones.</h2>
+      <dl>
+        {faqs.map((f) => (
+          <div>
+            <dt>{f.q}</dt>
+            <dd>{f.a}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
 
     <section class="menu-cta on-dark">
       <img src="/images/salones/principal/01.webp" alt="" aria-hidden="true" loading="lazy" style="object-position:50% 40%" />

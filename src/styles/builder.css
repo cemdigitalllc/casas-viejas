@@ -144,3 +144,22 @@ body:has(.bld-foot) .totop { bottom: 92px; }
 .reveal-box.open .rb-in > :nth-child(2) { transition-delay: 0.12s; }
 .reveal-box.open .rb-in > :nth-child(3) { transition-delay: 0.22s; }
 @media (prefers-reduced-motion: reduce) { .reveal-box, .reveal-box .rb-in > * { transition: none; } }
+
+/* ---------- Christmas menu (plates and desserts) ---------- */
+.nmenu .nm-grid { display: grid; grid-template-columns: 1.6fr 1fr; gap: clamp(32px, 5vw, 72px); margin-top: 48px; align-items: start; }
+.nm-row { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; padding: 22px 0; border-top: 1px solid var(--onyx); }
+.nm-row:last-child { border-bottom: 1px solid var(--onyx); }
+.nm-row h3 { font-family: var(--serif); font-weight: 500; font-size: 28px; line-height: 1.15; letter-spacing: -0.01em; margin: 0 0 6px; }
+.nm-row p { color: var(--espresso); max-width: 52ch; margin: 0; }
+.nm-price { font-family: var(--serif); font-size: 30px; line-height: 1.1; white-space: nowrap; font-variant-numeric: lining-nums; }
+.nm-price small { font: 500 14px var(--sans); color: var(--espresso); }
+.nm-dess { border-top: 1px solid var(--onyx); padding-top: 22px; }
+.nm-dess ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.nm-dess li { font-family: var(--serif); font-size: 26px; line-height: 1.2; padding: 12px 0; border-bottom: 1px solid var(--stone); }
+.nm-note { margin: 18px 0 0; font-size: 14px; line-height: 1.5; color: var(--espresso); }
+@media (max-width: 900px) {
+  .nmenu .nm-grid { grid-template-columns: 1fr; margin-top: 36px; }
+  .nm-row { flex-direction: column; gap: 10px; }
+  .nm-row:last-child { border-bottom: 0; }
+  .nm-dess { margin-top: -1px; }
+}

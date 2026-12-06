@@ -88,7 +88,7 @@ h2.h.sm { font-size: clamp(2.2rem, 4.6vw, 4rem); }
 
 /* Navigation */
 .nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 40;
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px var(--pad);
   color: var(--parchment);
@@ -568,7 +568,7 @@ p, li, .lead, .sub, small, summary, figcaption { text-wrap: balance; }
 .nav.menu-open .mark .on-dark-logo { display: block; }
 .nav.menu-open .mark .on-light { display: none; }
 .mnav {
-  position: fixed; inset: 0; z-index: 39; background: var(--roast); color: var(--parchment);
+  position: fixed; inset: 0; z-index: 50; background: var(--roast); color: var(--parchment);
   display: flex; flex-direction: column; justify-content: space-between;
   padding: 104px var(--pad) 36px;
   clip-path: inset(0 0 100% 0); visibility: hidden;

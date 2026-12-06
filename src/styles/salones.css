@@ -25,3 +25,11 @@
 @media (max-width: 600px) { .sal-photos.one { display: block; margin-inline: 0; padding-inline: 0; } .sal-photos.one .photo { width: 100%; } }
 
 @media (min-width: 760px) { .one-line-h { white-space: nowrap; font-size: clamp(2rem, 4vw, 3.4rem); } }
+
+.sal-intro, .sal-faq { max-width: 900px; margin-inline: auto; padding: clamp(48px, 7vw, 90px) var(--pad); }
+.sal-intro p { font-size: 1.125rem; line-height: 1.6; text-wrap: pretty; }
+.sal-intro a, .sal-faq a { color: var(--brick); text-decoration: underline; text-underline-offset: 3px; }
+.sal-faq dl { margin: 32px 0 0; border-top: 1px solid var(--stone); }
+.sal-faq dl > div { padding: 22px 0; border-bottom: 1px solid var(--stone); }
+.sal-faq dt { font: 500 clamp(1.15rem, 2vw, 1.4rem)/1.25 var(--serif); margin-bottom: 8px; }
+.sal-faq dd { margin: 0; line-height: 1.6; text-wrap: pretty; }

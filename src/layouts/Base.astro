@@ -8,6 +8,7 @@ const {
   description,
   ogImage = '/images/navidad-fondo.jpg',
   schema = null,
+  canonical = null,
 } = Astro.props;
 
 const home = Astro.url.pathname === '/';
@@ -26,6 +27,8 @@ const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('H
     <meta property="og:description" content={description} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:type" content="website" />
+    {canonical && <link rel="canonical" href={`https://casasviejashn.com${canonical}`} />}
+    {canonical && <meta property="og:url" content={`https://casasviejashn.com${canonical}`} />}
     <meta name="theme-color" content="#292622" />
     <link rel="icon" href="/favicon.ico" sizes="any" />
     <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32" />
