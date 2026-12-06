@@ -499,7 +499,7 @@ const types = [
       if (!checkedVal('area') || !$('time').value) return false;
       if (!dateEl.value) { setErr('date', 'Elija una fecha'); return false; }
       if (cfg.rules.closedDays.includes(dateEl.value.slice(5))) { setErr('date', 'Estamos cerrados el 24, 25 y 31 de diciembre y el 1 de enero'); return false; }
-      if (dateEl.value < dateEl.min) { setErr('date', 'Elija una fecha a partir de mañana'); return false; }
+      if (dateEl.value < dateEl.min) { setErr('date', 'Elija una fecha con al menos 48 horas de anticipación'); return false; }
     }
     if (steps[i].dataset.title === 'Niños') {
       setErr('kids', '');

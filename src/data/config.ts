@@ -45,7 +45,7 @@ export const rules = {
   showService: true,
   // Group discounts are off. To add one: { minGuests: 30, rate: 0.05 } (applies to the food total).
   discounts: [] as { minGuests: number; rate: number }[],
-  minLeadDays: 1, // tomorrow is the earliest date; every request is reviewed and confirmed by the restaurant
+  minLeadDays: 2, // 48 hours notice: the day after tomorrow is the earliest date; every request is reviewed and confirmed by the restaurant
   depositRate: 0.5, // share of the total needed to reserve
 };
 
