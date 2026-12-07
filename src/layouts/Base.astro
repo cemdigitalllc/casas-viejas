@@ -142,7 +142,10 @@ const reserve = `https://wa.me/${business.whatsapp}?text=${encodeURIComponent('H
       </div>
 
       <div class="f-bottom">
-        <span>© 2026 Casas Viejas. Todos los derechos reservados.</span>
+        <div class="f-legal">
+          <span>© 2026 Casas Viejas. Todos los derechos reservados.</span>
+          {home && <span class="f-credit">Website by <a href="https://cemdigital.agency/" target="_blank" rel="noopener">CEM Digital</a></span>}
+        </div>
         <span>Sabor catracho, hecho a la leña.</span>
       </div>
     </footer>
