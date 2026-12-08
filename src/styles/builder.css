@@ -124,6 +124,8 @@ body:has(.bld-foot) .totop { bottom: 92px; }
 .cal-d.sel { background: var(--brick); color: #f7f0e4; }
 .cal-d.past { color: var(--stone); cursor: not-allowed; }
 .cal-d.closed { color: var(--brick); opacity: 0.65; text-decoration: line-through; text-decoration-thickness: 2px; cursor: not-allowed; }
+.cal-d.full { position: relative; padding-bottom: 12px; color: var(--onyx); cursor: not-allowed; }
+.cal-stamp { position: absolute; left: 50%; top: 73%; transform: translate(-50%, -50%) rotate(-14deg); padding: 2px 3px; border: 1.5px solid var(--brick); border-radius: 3px; background: var(--brick); color: #f7f0e4; font: 700 9px/1.1 var(--sans); letter-spacing: 0.04em; text-transform: uppercase; box-shadow: 0 0 0 1.5px var(--cream) inset; pointer-events: none; }
 .cal-note { margin: 12px 0 0; font-size: 12px; color: var(--espresso); text-align: center; }
 .cal-note s { text-decoration-thickness: 1.5px; color: var(--brick); }
 .cal { scroll-margin-bottom: 110px; }

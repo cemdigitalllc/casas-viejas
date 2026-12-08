@@ -34,6 +34,8 @@ export const rules = {
   privateMinGuests: 20, // the private salon is only offered from this many guests
   // Closed every year on these days (month-day). Everything else is open, with minLeadDays notice.
   closedDays: ['12-24', '12-25', '12-31', '01-01'],
+  // Fully booked dates (year-month-day, one-off). They show a "Lleno" stamp in the calendar.
+  fullDates: ['2026-12-12'],
   includedHours: 3,
   // Kids menu price per child (replaces the adult plate for that child).
   kidsPrice: 320 as number | null,
