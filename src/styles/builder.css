@@ -165,3 +165,6 @@ body:has(.bld-foot) .totop { bottom: 92px; }
   .nm-row:last-child { border-bottom: 0; }
   .nm-dess { margin-top: -1px; }
 }
+
+/* Navidad: on phones the hero fills the whole screen */
+@media (max-width: 760px) { .page-hero.navidad-hero { min-height: 100svh; } }
